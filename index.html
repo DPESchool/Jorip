@@ -284,24 +284,45 @@ try{localStorage.setItem('jorip-seed-id','seed-p1-20261207');localStorage.setIte
 (function(){
  var g=document.createElement('div');g.id='gate';
  g.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:100050;background:#0f5132;display:flex;align-items:center;justify-content:center;padding:18px;font-family:"Hind Siliguri",sans-serif';
- g.innerHTML='<div style="background:#fff;border-radius:16px;padding:20px;width:100%;max-width:380px;box-shadow:0 10px 40px rgba(0,0,0,.4)">'
+ var IN='width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:11px;border:1.5px solid #94a3b8;border-radius:10px;margin-bottom:10px';
+ g.innerHTML='<div style="background:#fff;border-radius:16px;padding:20px;width:100%;max-width:380px;box-shadow:0 10px 40px rgba(0,0,0,.4);max-height:92vh;overflow:auto">'
   +'<div style="font-size:22px;font-weight:700;color:#0f5132;margin-bottom:4px">জরিপ রেজিস্টার</div>'
   +'<div id="gMsg" style="color:#444;margin-bottom:12px;font-size:16px">লোড হচ্ছে…</div>'
   +'<div id="gForm" style="display:none">'
-  +'<input id="gEmail" type="email" autocomplete="username" placeholder="ইমেইল" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:11px;border:1.5px solid #94a3b8;border-radius:10px;margin-bottom:10px">'
-  +'<input id="gPass" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:11px;border:1.5px solid #94a3b8;border-radius:10px;margin-bottom:10px">'
+  +'<input id="gName" type="text" autocomplete="name" placeholder="আপনার নাম" style="display:none;'+IN+'">'
+  +'<input id="gEmail" type="email" autocomplete="username" placeholder="ইমেইল" style="'+IN+'">'
+  +'<input id="gPass" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড" style="'+IN+'">'
   +'<div id="gErr" style="color:#b3261e;font-size:15px;margin-bottom:8px;display:none"></div>'
   +'<button id="gGo" type="button" style="width:100%;font:inherit;font-size:18px;font-weight:600;padding:12px;border:0;border-radius:10px;background:#0f5132;color:#fff;cursor:pointer">লগইন</button>'
   +'<button id="gForgot" type="button" style="width:100%;font:inherit;font-size:14px;padding:10px;border:0;background:none;color:#1d4ed8;cursor:pointer;margin-top:4px">পাসওয়ার্ড ভুলে গেছেন?</button>'
+  +'<button id="gSwitch" type="button" style="width:100%;font:inherit;font-size:15px;font-weight:600;padding:10px;border:1.5px solid #0f5132;border-radius:10px;background:#fff;color:#0f5132;cursor:pointer;margin-top:6px">নতুন শিক্ষক? অ্যাকাউন্ট খুলুন</button>'
   +'</div>'
+  +'<div id="gPanel" style="display:none"><div id="gPText" style="white-space:pre-wrap;margin-bottom:12px;font-size:16px;color:#222;line-height:1.55"></div><div id="gPBtns"></div></div>'
   +'<button id="gOff" type="button" style="display:none;width:100%;font:inherit;font-size:15px;padding:10px;border:1.5px solid #0f5132;border-radius:10px;background:#fff;color:#0f5132;cursor:pointer;margin-top:8px">অফলাইনে চালান (শুধু এই ফোনের তথ্য)</button>'
   +'</div>';
  document.documentElement.appendChild(g);
  var $=function(i){return document.getElementById(i)};
+ var mode='login';
+ function setMode(m){mode=m;
+  $('gName').style.display=m==='signup'?'block':'none';
+  $('gGo').textContent=m==='signup'?'অ্যাকাউন্ট খুলুন':'লগইন';
+  $('gForgot').style.display=m==='signup'?'none':'block';
+  $('gSwitch').textContent=m==='signup'?'আগে থেকেই অ্যাকাউন্ট আছে? লগইন করুন':'নতুন শিক্ষক? অ্যাকাউন্ট খুলুন';
+  $('gPass').setAttribute('autocomplete',m==='signup'?'new-password':'current-password');
+  $('gMsg').textContent=m==='signup'?'নতুন অ্যাকাউন্ট খুলুন (অ্যাডমিনের অনুমোদন লাগবে)':'আপনার ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন';
+ }
+ $('gSwitch').onclick=function(){setMode(mode==='signup'?'login':'signup');$('gErr').style.display='none'};
  window.__gate={
-  loading:function(t){g.style.display='flex';$('gMsg').textContent=t||'লোড হচ্ছে…';$('gMsg').style.color='#444';$('gForm').style.display='none'},
-  form:function(err){g.style.display='flex';$('gMsg').textContent='আপনার ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন';$('gMsg').style.color='#444';$('gForm').style.display='block';$('gOff').style.display='none';var e=$('gErr');e.style.display=err?'block':'none';e.textContent=err||''},
-  hide:function(){g.style.display='none'}
+  get mode(){return mode},
+  loading:function(t){g.style.display='flex';$('gMsg').textContent=t||'লোড হচ্ছে…';$('gMsg').style.color='#444';$('gForm').style.display='none';$('gPanel').style.display='none'},
+  form:function(err){g.style.display='flex';setMode(mode);$('gMsg').style.color='#444';$('gPanel').style.display='none';$('gForm').style.display='block';$('gOff').style.display='none';var e=$('gErr');e.style.display=err?'block':'none';e.style.color='#b3261e';e.textContent=err||''},
+  panel:function(title,text,btns){g.style.display='flex';$('gMsg').textContent=title;$('gMsg').style.color='#0f5132';$('gMsg').style.fontWeight='700';$('gForm').style.display='none';$('gOff').style.display='none';
+   $('gPText').textContent=text||'';var box=$('gPBtns');box.innerHTML='';
+   (btns||[]).forEach(function(b){var x=document.createElement('button');x.type='button';x.textContent=b.t;
+    x.style.cssText='width:100%;font:inherit;font-size:16px;font-weight:600;padding:11px;margin-top:8px;border-radius:10px;cursor:pointer;'+(b.primary?'border:0;background:#0f5132;color:#fff':'border:1.5px solid #0f5132;background:#fff;color:#0f5132');
+    x.onclick=function(){b.f()};box.appendChild(x)});
+   $('gPanel').style.display='block'},
+  hide:function(){g.style.display='none';$('gMsg').style.fontWeight='400'}
  };
  $('gOff').onclick=function(){window.__gate.hide()};
  setTimeout(function(){
@@ -1633,8 +1654,8 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
   import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
-  import { getFirestore, collection, collectionGroup, doc, getDoc, getDocs, setDoc, writeBatch, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+  import { getFirestore, collection, collectionGroup, doc, getDoc, getDocs, setDoc, deleteDoc, writeBatch, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyDJH7OKi3Bi_5Ukgq2w7pk3cuXGkXY6XyQ",
@@ -1649,7 +1670,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
   try { getAnalytics(app); } catch (e) {}
   const db = getFirestore(app), auth = getAuth(app);
 
-  const KEY = 'jorip-register-v1', OWN = 'jorip-owner', REV = 'jorip-rev', DIRTY = 'jorip-dirty', VISIT = 'jorip-visit', PEND = 'jorip-pendlog';
+  const KEY = 'jorip-register-v1', OWN = 'jorip-owner', REV = 'jorip-rev', DIRTY = 'jorip-dirty', VISIT = 'jorip-visit', PEND = 'jorip-pendlog', SNAME = 'jorip-signup-name';
   const origSet = Storage.prototype.setItem;
   const ls = {
     get: k => { try { return localStorage.getItem(k) } catch (e) { return null } },
@@ -1666,6 +1687,8 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
     'auth/user-not-found': 'এই ইমেইলে কোনো অ্যাকাউন্ট নেই',
     'auth/invalid-email': 'ইমেইলটি ঠিক নয়',
     'auth/missing-password': 'পাসওয়ার্ড লিখুন',
+    'auth/email-already-in-use': 'এই ইমেইলে আগেই অ্যাকাউন্ট আছে — "লগইন" করুন',
+    'auth/weak-password': 'পাসওয়ার্ড অন্তত ৬ অক্ষরের দিন',
     'auth/too-many-requests': 'অনেকবার ভুল হয়েছে, কিছুক্ষণ পরে চেষ্টা করুন',
     'auth/network-request-failed': 'ইন্টারনেট সংযোগ নেই',
     'auth/operation-not-supported-in-this-environment': 'ফাইলটি এভাবে (ফাইল হিসেবে) খুলে লগইন চলছে না — এটি ওয়েবসাইট হিসেবে হোস্ট করতে হবে',
@@ -1947,7 +1970,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
 
     if (!tname) {
       gate.hide();
-      tname = await askText('আপনার নাম লিখুন (সবাই এই নামে আপনার রেজিস্টার ও আপনার করা পরিবর্তন দেখবে):');
+      tname = ls.get(SNAME) || await askText('আপনার নাম লিখুন (সবাই এই নামে আপনার রেজিস্টার ও আপনার করা পরিবর্তন দেখবে):');
       if (visit) { try { await setDoc(doc(db, 'registers', user.uid), { name: tname, email }, { merge: true }); } catch (e) {} }
     }
     if (!visit) { regName = tname; regEmail = email; sent.delete('reg'); }
@@ -1966,11 +1989,18 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
   /* ---------- লগইন ফর্ম ---------- */
   const $g = id => document.getElementById(id);
   async function doLogin() {
-    const e = $g('gEmail').value.trim(), p = $g('gPass').value;
+    const e = $g('gEmail').value.trim(), p = $g('gPass').value, signup = gate.mode === 'signup';
+    const nm = ($g('gName').value || '').trim();
     if (!e || !p) { gate.form('ইমেইল ও পাসওয়ার্ড দুটোই লিখুন'); return; }
-    gate.loading('লগইন হচ্ছে…');
-    try { await signInWithEmailAndPassword(auth, e, p); }
-    catch (er) { gate.form(errText(er)); }
+    if (signup && !nm) { gate.form('আপনার নাম লিখুন'); return; }
+    gate.loading(signup ? 'অ্যাকাউন্ট খোলা হচ্ছে…' : 'লগইন হচ্ছে…');
+    try {
+      if (signup) {
+        ls.set(SNAME, nm);
+        const cred = await createUserWithEmailAndPassword(auth, e, p);
+        try { await sendEmailVerification(cred.user); } catch (x) {}
+      } else await signInWithEmailAndPassword(auth, e, p);
+    } catch (er) { gate.form(errText(er)); }
   }
   $g('gGo').onclick = doLogin;
   $g('gPass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
@@ -1981,11 +2011,39 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
     catch (er) { gate.form(errText(er)); }
   };
 
+  /* ---------- অনুমোদন: ইমেইল যাচাই + অ্যাডমিনের অনুমতি ---------- */
+  const doSignOut = async () => { try { await signOut(auth); } catch (e) {} location.reload(); };
+  let isAdmin = false;
+  async function checkAccess(user) {
+    let ap = null;
+    try { const s0 = await getDoc(doc(db, 'approved', user.uid)); ap = s0.exists() ? s0.data() : null; }
+    catch (e) { if (e.code !== 'permission-denied') throw e; }
+    const trusted = !!(ap && ap.trusted === true);
+    if (ap && (trusted || user.emailVerified)) { if (ap.name && !ls.get(SNAME)) ls.set(SNAME, ap.name); await onSignedIn(user); await checkAdmin(user); return; }
+    try { await setDoc(doc(db, 'pending', user.uid), { email: user.email || '', name: ls.get(SNAME) || '', ts: Date.now() }, { merge: true }); } catch (e) {}
+    if (!user.emailVerified && !trusted) {
+      gate.panel('📧 ইমেইল যাচাই করুন', 'আপনার ইমেইলে (' + (user.email || '') + ') একটা যাচাইয়ের লিংক পাঠানো হয়েছে।\n\nইমেইল খুলে (Spam ফোল্ডারও দেখুন) লিংকে চাপুন, তারপর এখানে ফিরে "যাচাই করেছি" চাপুন।', [
+        { t: '✔ যাচাই করেছি, চালিয়ে যান', primary: true, f: async () => { gate.loading('দেখা হচ্ছে…'); try { await user.reload(); await user.getIdToken(true); } catch (e) {} try { await checkAccess(auth.currentUser || user); } catch (e) { gate.form(errText(e)); } } },
+        { t: 'লিংক আবার পাঠান', f: async () => { try { await sendEmailVerification(user); window.__say('লিংক আবার পাঠানো হয়েছে'); } catch (e) { window.__say(errText(e)); } } },
+        { t: 'লগআউট', f: doSignOut }]);
+    } else {
+      gate.panel('⏳ অনুমোদনের অপেক্ষায়', 'আপনার অ্যাকাউন্ট (' + (user.email || '') + ') খোলা হয়েছে, কিন্তু অ্যাডমিন অনুমোদন না দেওয়া পর্যন্ত রেজিস্টার দেখা বা লেখা যাবে না।\n\nঅ্যাডমিনকে জানান যে আপনি অনুমোদনের অনুরোধ করেছেন, তারপর "আবার দেখুন" চাপুন।', [
+        { t: '🔄 আবার দেখুন', primary: true, f: async () => { gate.loading('দেখা হচ্ছে…'); try { await user.getIdToken(true); await checkAccess(user); } catch (e) { gate.form(errText(e)); } } },
+        { t: 'লগআউট', f: doSignOut }]);
+    }
+  }
+  async function checkAdmin(user) {
+    isAdmin = false;
+    try { isAdmin = (await getDoc(doc(db, 'admins', user.uid))).exists(); } catch (e) {}
+    if (isAdmin && !admBtn.parentNode) bar.insertBefore(admBtn, rb);
+  }
+  const admBtn = mkb('🛡️ অনুমোদন');
+
   onAuthStateChanged(auth, async user => {
     window.__gateReady = true;
-    if (!user) { uid = null; ruid = null; clearTimeout(timer); bar.style.display = 'none'; hideVisitBar(); gate.form(); return; }
+    if (!user) { uid = null; ruid = null; isAdmin = false; clearTimeout(timer); bar.style.display = 'none'; hideVisitBar(); gate.form(); return; }
     gate.loading('আপনার রেজিস্টার খোঁজা হচ্ছে…');
-    try { await onSignedIn(user); }
+    try { await checkAccess(user); }
     catch (e) { console.error(e); uid = null; ruid = null; gate.form(errText(e)); }
   });
 
@@ -1998,7 +2056,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
     if (ls.get(DIRTY) === '1') {
       if (!(await ask('সব পরিবর্তন ক্লাউডে পাঠানো যায়নি (ইন্টারনেট ঠিক আছে?)। এখন লগআউট করলে সেগুলো হারিয়ে যেতে পারে।', 'তবুও লগআউট', 'বাতিল'))) { schedule(); return; }
     }
-    ls.del(KEY); ls.del(OWN); ls.del(REV); ls.del(DIRTY); ls.del(VISIT);
+    ls.del(KEY); ls.del(OWN); ls.del(REV); ls.del(DIRTY); ls.del(VISIT); ls.del(SNAME);
     uid = null; ruid = null;
     try { await signOut(auth); } catch (e) {}
     location.reload();
@@ -2190,6 +2248,57 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
     load();
   }
   logBtn.onclick = openLog;
+
+
+  /* ---------- অ্যাডমিন: সাইন আপ অনুমোদন ---------- */
+  async function openAdmin() {
+    const ov = document.createElement('div');
+    ov.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:100040;background:#f8fafc;overflow:auto;font:15px/1.5 "Hind Siliguri",sans-serif;color:#111';
+    ov.innerHTML = '<div style="position:sticky;top:0;background:#1e3a8a;color:#fff;padding:10px 12px;display:flex;gap:8px;align-items:center;z-index:2"><b style="flex:1;font-size:17px">🛡️ শিক্ষক অনুমোদন</b><button id="adX" style="font:inherit;padding:6px 12px;border:0;border-radius:8px;cursor:pointer">✕ বন্ধ</button></div><div id="adBody" style="padding:10px 12px">লোড হচ্ছে…</div>';
+    document.body.appendChild(ov);
+    ov.querySelector('#adX').onclick = () => ov.remove();
+    const body = ov.querySelector('#adBody');
+    const btn = (cls, t, bg, fg) => '<button type="button" class="' + cls + '" style="font:inherit;font-size:14px;padding:5px 11px;border-radius:8px;border:0;cursor:pointer;background:' + bg + ';color:' + fg + ';margin-right:6px">' + t + '</button>';
+    const card = (inner) => '<div style="background:#fff;border:1.5px solid #cbd5e1;border-radius:12px;padding:9px 11px;margin-bottom:8px">' + inner + '</div>';
+    async function load() {
+      body.textContent = 'লোড হচ্ছে…';
+      try {
+        const [pe, ap, rg] = await Promise.all([getDocs(collection(db, 'pending')), getDocs(collection(db, 'approved')), getDocs(collection(db, 'registers'))]);
+        const apr = new Map(), pen = new Map(), reg = new Map();
+        ap.forEach(d => apr.set(d.id, d.data())); pe.forEach(d => pen.set(d.id, d.data())); rg.forEach(d => reg.set(d.id, d.data()));
+        const waiting = [...pen].filter(([id]) => !apr.has(id));
+        const legacy = [...reg].filter(([id]) => !apr.has(id) && !pen.has(id));
+        let h = '<div style="font-weight:700;margin:4px 0">⏳ অনুমোদনের অপেক্ষায় (' + B(waiting.length) + ')</div>';
+        h += waiting.length ? waiting.map(([id, x]) => card('<div><b>' + esc(x.name || '—') + '</b></div><div style="font-size:13px;color:#555">' + esc(x.email || '') + '</div><div style="margin-top:6px">' + btn('ok', '✔ অনুমোদন দিন', '#15803d', '#fff').replace('class="ok"', 'class="ok" data-id="' + esc(id) + '" data-e="' + esc(x.email || '') + '" data-n="' + esc(x.name || '') + '" data-t="0"') + btn('no', '✖ বাদ', '#e5e7eb', '#111').replace('class="no"', 'class="no" data-id="' + esc(id) + '"') + '</div>')).join('') : '<div style="color:#555;margin-bottom:8px">কেউ অপেক্ষায় নেই</div>';
+        if (legacy.length) {
+          h += '<div style="font-weight:700;margin:14px 0 4px">🧑‍🏫 আগে থেকে অ্যাকাউন্ট আছে, অনুমোদন নেই (' + B(legacy.length) + ')</div><div style="font-size:13px;color:#555;margin-bottom:6px">আপনি Console-এ যাদের অ্যাকাউন্ট খুলে দিয়েছিলেন তারা এখানে আসবে।</div>';
+          h += legacy.map(([id, x]) => card('<div><b>' + esc(x.name || '—') + '</b></div><div style="font-size:13px;color:#555">' + esc(x.email || '') + '</div><div style="margin-top:6px">' + btn('ok', '✔ অনুমোদন দিন', '#15803d', '#fff').replace('class="ok"', 'class="ok" data-id="' + esc(id) + '" data-e="' + esc(x.email || '') + '" data-n="' + esc(x.name || '') + '" data-t="1"') + '</div>')).join('');
+        }
+        h += '<div style="font-weight:700;margin:14px 0 4px">✅ অনুমোদিত শিক্ষক (' + B(apr.size) + ')</div>';
+        h += [...apr].map(([id, x]) => { const r = reg.get(id) || {}; return card('<div><b>' + esc(x.name || r.name || '—') + '</b>' + (id === uid ? ' <span style="font-size:12px;background:#e0f2fe;border-radius:6px;padding:1px 6px">আপনি</span>' : '') + '</div><div style="font-size:13px;color:#555">' + esc(x.email || r.email || '') + '</div>' + (id === uid ? '' : '<div style="margin-top:6px">' + btn('rv', '🚫 অনুমোদন বাতিল', '#fee2e2', '#991b1b').replace('class="rv"', 'class="rv" data-id="' + esc(id) + '"') + '</div>')); }).join('');
+        body.innerHTML = h;
+      } catch (e) { body.textContent = 'লোড করা যায়নি: ' + errText(e); }
+    }
+    body.addEventListener('click', async e => {
+      const t = e.target.closest('button'); if (!t) return;
+      const id = t.dataset.id; if (!id) return;
+      try {
+        if (t.classList.contains('ok')) {
+          await setDoc(doc(db, 'approved', id), { email: t.dataset.e, name: t.dataset.n, by: uid, at: Date.now(), trusted: t.dataset.t === '1' });
+          try { await deleteDoc(doc(db, 'pending', id)); } catch (x) {}
+        } else if (t.classList.contains('no')) {
+          if (!(await ask('এই অনুরোধ বাদ দেবেন?', 'বাদ দিন', 'না'))) return;
+          await deleteDoc(doc(db, 'pending', id));
+        } else if (t.classList.contains('rv')) {
+          if (!(await ask('এই শিক্ষকের অনুমোদন বাতিল করবেন? তিনি আর রেজিস্টার দেখতে বা লিখতে পারবেন না (তাঁর তথ্য মুছবে না)।', '🚫 বাতিল করুন', 'না'))) return;
+          await deleteDoc(doc(db, 'approved', id));
+        }
+        load();
+      } catch (er) { window.__say('করা যায়নি: ' + errText(er)); }
+    });
+    load();
+  }
+  admBtn.onclick = openAdmin;
 
   /* ---------- বিশ্লেষণ ট্যাব: কে কত পূরণ করেছেন + সবার সম্মিলিত ---------- */
   let COMB = null;
