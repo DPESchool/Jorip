@@ -42,7 +42,7 @@ window.SCHOOL_CONFIG = {
   doc.documentElement.style.setProperty('--brand',theme);
   doc.title=C.appName;
   function meta(n,v){var m=doc.querySelector('meta[name="'+n+'"]');if(!m){m=doc.createElement('meta');m.name=n;head.appendChild(m)}m.content=v}
-  meta('theme-color',theme);meta('application-name',C.appName);meta('apple-mobile-web-app-title',C.appShort||C.appName);
+  meta('theme-color','#ffffff');meta('application-name',C.appName);meta('apple-mobile-web-app-title',C.appShort||C.appName);
   var dir=location.pathname.replace(/[^\/]*$/,'');
   var base=location.origin+dir;
 
@@ -103,7 +103,7 @@ window.SCHOOL_CONFIG = {
   }
 })();
 </script>
-<meta name="theme-color" content="#0f6b4f">
+<meta name="theme-color" content="#ffffff">
 <meta name="application-name" content="জরিপ রেজিস্টার">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -351,7 +351,7 @@ body{
     var(--bg)!important;
   -webkit-font-smoothing:antialiased;
 }
-main{padding:14px 14px 120px!important;max-width:none!important}
+main{padding:14px 14px 48px!important;max-width:none!important}
 #entry,#view,#ana{max-width:1120px;margin:0 auto}
 
 /* ---------- উপরের হেডার ---------- */
@@ -452,18 +452,6 @@ div[style*="z-index:100040"] [style*="#1e3a8a"]{background-color:var(--brand-d)!
 div[style*="z-index:100040"]>div:last-child{max-width:980px;margin:0 auto}
 #holdToast{background:var(--brand-d)!important;border-radius:14px!important;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 
-/* ---------- নিচের ক্লাউড বার ---------- */
-#cloudBar{
-  left:10px!important;right:10px;bottom:10px!important;max-width:none!important;opacity:1!important;
-  background:rgba(15,28,24,.94)!important;backdrop-filter:blur(10px);border-radius:16px!important;padding:9px 12px!important;
-  box-shadow:0 10px 34px rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.1);font-size:13.5px!important;gap:7px!important;
-}
-#cloudBar[style*="b3261e"]{background:#b91c1c!important}
-#cloudBar button{border-radius:10px!important;padding:6px 11px!important;background:rgba(255,255,255,.13)!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important;font-weight:600!important;cursor:pointer}
-#cloudBar button:hover{background:rgba(255,255,255,.24)!important}
-#allBox{border-color:var(--brand3)!important;background:var(--brand2)!important}
-#visitBar{border-radius:0 0 14px 14px!important}
-
 /* ---------- লগইন পর্দা ---------- */
 #gate{
   background:
@@ -489,9 +477,8 @@ div[style*="z-index:100040"]>div:last-child{max-width:980px;margin:0 auto}
 
 /* ---------- ট্যাবলেট ---------- */
 @media (min-width:700px) and (max-width:1023px){
-  main{padding:20px 24px 120px!important}
+  main{padding:20px 24px 48px!important}
   .tabs button{font-size:16px!important;padding:11px 4px!important}
-  #cloudBar{left:50%!important;right:auto;transform:translateX(-50%);width:min(680px,94vw)}
 }
 
 /* ---------- কম্পিউটার (সাইডবার + চওড়া ফর্ম) ---------- */
@@ -502,7 +489,7 @@ div[style*="z-index:100040"]>div:last-child{max-width:980px;margin:0 auto}
   .top h1{font-size:20px!important}.top .tt small{font-size:12.5px}
   .tabs{
     position:fixed!important;top:62px!important;left:0;bottom:0;width:250px;flex-direction:column;align-items:stretch;
-    padding:18px 14px 150px!important;gap:6px;border-bottom:0!important;border-right:1px solid var(--line);
+    padding:18px 14px 24px!important;gap:6px;border-bottom:0!important;border-right:1px solid var(--line);
     background:#fff!important;backdrop-filter:none;z-index:20;
   }
   .tabs button{flex:none;justify-content:flex-start;text-align:left;padding:13px 16px!important;font-size:16.5px!important;gap:12px}
@@ -524,12 +511,6 @@ div[style*="z-index:100040"]>div:last-child{max-width:980px;margin:0 auto}
   .row .btn{flex:0 1 auto;min-width:150px}
   .row{gap:10px}
   .fam.c .fsum:hover{background:var(--brand2)}
-  /* ক্লাউড বার সাইডবারের নিচে বসে */
-  #cloudBar{
-    left:14px!important;right:auto!important;bottom:14px!important;width:222px;flex-direction:column;align-items:stretch!important;
-    padding:12px!important;gap:8px!important;z-index:25;
-  }
-  #cloudBar button{padding:8px 10px!important;text-align:center}
   #ed{align-items:center!important}
   #ed .edc{border-radius:22px!important;max-width:520px;padding:24px!important}
   #imp .impc{margin:3vh auto!important;height:94vh!important;border-radius:22px;max-width:820px!important}
@@ -548,10 +529,171 @@ div[style*="z-index:100040"]>div:last-child{max-width:980px;margin:0 auto}
   #entry,#view,#ana{max-width:none!important}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ==========================================================
+   v2 — আরও পেশাদার রঙ, হেডার ও প্রোফাইল মেনু
+   ========================================================== */
+:root{
+  --ink:#0f1b2d;--mute:#667085;--line:#e4e9ee;--bg:#f5f7f9;
+  --brand2:color-mix(in srgb,var(--brand) 8%,#fff);
+  --brand3:color-mix(in srgb,var(--brand) 20%,#fff);
+  --btn-line:#d0d7de;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.05);
+  --blue:#2563eb;--indigo:#4f46e5;--rose:#db2777;
+}
+body{background:var(--bg)!important}
+
+/* হেডার: সাদা, পরিষ্কার */
+.top{background:#fff!important;color:var(--ink)!important;box-shadow:0 1px 0 var(--line)!important;border-bottom:0}
+.top .lg{background:linear-gradient(135deg,var(--brand),var(--brand-d))!important;color:#fff!important;border:0!important;box-shadow:0 4px 10px color-mix(in srgb,var(--brand) 30%,transparent)}
+.top h1{color:var(--ink)!important;font-weight:700!important;letter-spacing:-.01em}
+.top .tt small{color:var(--mute)!important;opacity:1!important}
+.tabs{border-bottom:1px solid var(--line)!important;background:#fff!important}
+
+/* প্রোফাইল বাটন (নাম + চিহ্ন) */
+.prof{
+  flex:none;display:flex;align-items:center;gap:8px;max-width:48vw;
+  padding:4px 10px 4px 4px;border:1px solid var(--line);background:#fff;border-radius:999px;
+  font:inherit;font-size:14.5px;font-weight:600;color:var(--ink);cursor:pointer;position:relative;
+  transition:background .15s,border-color .15s,box-shadow .15s;
+}
+.prof[hidden]{display:none}
+.prof:hover{background:var(--brand2);border-color:var(--brand3)}
+.prof[aria-expanded="true"]{background:var(--brand2);border-color:var(--brand);box-shadow:0 0 0 4px var(--ring)}
+.prof .av,.mh2 .av{flex:none;width:30px;height:30px;border-radius:50%;background:var(--brand2);color:var(--brand);display:grid;place-items:center;border:1px solid var(--brand3)}
+.prof .av svg,.mh2 .av svg{width:18px;height:18px}
+.prof .pn{min-width:0;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prof .car{flex:none;width:14px;height:14px;color:var(--mute);transition:transform .15s}
+.prof[aria-expanded="true"] .car{transform:rotate(180deg)}
+.prof::after{content:"";position:absolute;right:2px;top:2px;width:9px;height:9px;border-radius:50%;background:#16a34a;border:2px solid #fff}
+.prof.bad::after{background:#dc2626}
+@media (max-width:520px){.prof .pn{max-width:92px}.prof{font-size:14px}}
+
+/* ড্রপডাউন মেনু (আগের নিচের বার) */
+#cloudBar{display:none!important}
+#cloudBar.open{
+  display:flex!important;flex-direction:column;align-items:stretch!important;justify-content:flex-start!important;flex-wrap:nowrap!important;gap:2px!important;
+  position:fixed!important;top:56px!important;right:10px!important;left:auto!important;bottom:auto!important;
+  width:min(318px,calc(100vw - 20px));max-width:none!important;max-height:calc(100vh - 72px);overflow:auto;
+  background:#fff!important;color:var(--ink)!important;opacity:1!important;
+  border:1px solid var(--line)!important;border-radius:16px!important;padding:8px!important;
+  box-shadow:0 18px 50px rgba(16,24,40,.22),0 2px 6px rgba(16,24,40,.08);
+  font-size:15px!important;z-index:99999;animation:menuIn .14s ease-out;
+}
+@keyframes menuIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+#cloudBar .mh2{display:flex;align-items:center;gap:12px;padding:10px 10px 12px;border-bottom:1px solid var(--line);margin-bottom:6px;order:-3}
+#cloudBar .mh2 .av{width:42px;height:42px}
+#cloudBar .mh2 .av svg{width:24px;height:24px}
+#cloudBar .mh2 b{display:block;font-size:16.5px;line-height:1.25;word-break:break-word}
+#cloudBar .mh2 small{display:block;color:var(--mute);font-size:12.5px}
+#cloudBar .cb-msg{order:-2;display:block;margin:0 4px 6px;padding:7px 10px;border-radius:10px;background:#ecfdf3;color:#067647!important;font-size:13px;font-weight:500}
+#cloudBar[style*="179, 38, 30"] .cb-msg{background:#fef3f2;color:#b42318!important}
+#cloudBar .cb-who{display:none!important}
+#cloudBar button{
+  display:flex!important;align-items:center;gap:10px;width:100%;text-align:left;
+  padding:10px 12px!important;border-radius:10px!important;border:0!important;background:transparent!important;
+  color:var(--ink)!important;font:inherit!important;font-size:15.5px!important;font-weight:500!important;cursor:pointer;
+}
+#cloudBar button:hover{background:var(--brand2)!important;color:var(--brand)!important}
+#cloudBar button.mi-install{color:var(--brand)!important;font-weight:600!important}
+#cloudBar button.mi-danger{order:90;color:#b42318!important;margin-top:4px;border-top:1px solid var(--line)!important;border-radius:0 0 10px 10px!important}
+#cloudBar button.mi-danger:hover{background:#fef3f2!important;color:#b42318!important}
+#cloudBar #fs{order:99;display:block!important;margin:6px 4px 2px;padding:7px 10px;border-radius:10px;background:#f2f4f7!important;color:var(--mute)!important;font-size:12.5px!important;text-align:center;opacity:1!important}
+#cloudBar #fs:empty{display:none!important}
+@media screen and (min-width:1024px){#cloudBar.open{top:68px!important;right:28px!important}}
+@media print{#cloudBar,.prof{display:none!important}}
+
+/* বাটন: নিরপেক্ষ ধূসর, মূল বাটনে ব্র্যান্ড রঙ */
+.btn{border:1.5px solid var(--btn-line)!important;color:var(--ink)!important;background:#fff!important;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.btn:hover{background:#f6f8fa!important;border-color:#b6c0ca!important}
+.btn.fill{border-color:transparent!important;color:#fff!important;background:linear-gradient(180deg,var(--brand),var(--brand-d))!important;box-shadow:0 1px 2px rgba(16,24,40,.12),0 4px 12px color-mix(in srgb,var(--brand) 28%,transparent)}
+.btn.fill:hover{background:linear-gradient(180deg,var(--brand),var(--brand-d))!important;filter:brightness(1.07)}
+.btn[style*="--warn"]{color:var(--warn)!important;border-color:#f3c0bb!important}
+.btn[style*="--warn"]:hover{background:#fef3f2!important}
+#selBtn{border:1.5px solid var(--btn-line)!important;background:#fff!important;color:var(--ink)!important;border-radius:12px!important}
+#selBtn:hover{background:#f6f8fa!important}
+input[type=text],input[type=email],input[type=password],select,textarea{border-color:var(--btn-line)!important;background:#fff!important}
+.seg span{border-color:var(--btn-line)!important;background:#fff}
+.card,.fam,.wrap,.gp{border-color:var(--line)!important}
+.card h2{color:var(--ink)!important}
+.more>summary{background:#f8fafb!important;border:1.5px dashed #c9d2da!important;color:var(--ink)!important}
+.more>summary .mc{background:var(--brand2)!important;color:var(--brand)}
+
+/* পরিসংখ্যান: প্রতিটির আলাদা সংযত রঙ */
+#stats .st{border-top:3px solid var(--brand)!important;border-radius:14px!important}
+#stats .st:nth-child(2){border-top-color:var(--blue)!important}#stats .st:nth-child(2) b{color:var(--blue)!important}
+#stats .st:nth-child(3){border-top-color:var(--indigo)!important}#stats .st:nth-child(3) b{color:var(--indigo)!important}
+#stats .st:nth-child(4){border-top-color:var(--rose)!important}#stats .st:nth-child(4) b{color:var(--rose)!important}
+#stats .st:nth-child(5){border-top-color:#d97706!important}
+#stats .st.add{border-top:0!important}
+#stats .st span{color:var(--mute)}
+
+/* পরিবার কার্ড: আরও শান্ত */
+.fam.o{border-color:var(--brand3)!important}
+.fam.o>.fsum{background:linear-gradient(180deg,var(--brand2),#fff)!important}
+.fsum .hb{background:#fff8e6!important;border:1.5px solid #f2c96b!important;color:#8a5a00!important}
+.hold{background:#fff8e6!important;border:2px solid #f2c96b!important;color:#8a5a00!important}
+.fh b,.hl{color:#8a5a00!important}
+.mem{border-left-width:3px!important}
+.mem.sub{border-left-color:#9aa8b5!important}
+
+/* ট্যাব ও সাইডবার */
+.tabs button.on{box-shadow:none!important;background:var(--brand2)!important}
+@media screen and (min-width:1024px){
+  .top{padding:0 28px!important}
+  .tabs{background:#fff!important}
+  .tabs button{position:relative;border-radius:10px!important}
+  .tabs button.on{box-shadow:inset 3px 0 0 var(--brand)!important}
+}
+#anaSw button,.gsw button,#allBox .sw button{border-color:var(--btn-line)!important;color:var(--ink)!important;background:#fff}
+#anaSw button.on,.gsw button.on,#allBox .sw button.on{background:var(--brand)!important;border-color:var(--brand)!important;color:#fff!important}
+.tb th,.gt th{background:#f2f5f7!important;color:var(--ink)}
 </style>
 </head>
 <body>
-<div class="top"><span class="lg" id="lgMark"></span><div class="tt"><h1 id="appH"></h1><small id="appSub"></small></div><span id="fs"></span></div><script>(function(){var C=window.SCHOOL_CONFIG;document.getElementById("appH").textContent=C.appName;document.getElementById("appSub").textContent=C.schoolName||"";window.__brandMark(document.getElementById("lgMark"))})()</script>
+<div class="top"><span class="lg" id="lgMark"></span><div class="tt"><h1 id="appH"></h1><small id="appSub"></small></div><button type="button" class="prof" id="profBtn" hidden aria-haspopup="true" aria-expanded="false" aria-label="প্রোফাইল ও মেনু"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><span class="pn"></span><svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><span id="fs"></span></div>
+<script>
+(function(){
+ var C=window.SCHOOL_CONFIG,$=function(i){return document.getElementById(i)};
+ $('appH').textContent=C.appName;$('appSub').textContent=C.schoolName||'';
+ if(window.__brandMark)window.__brandMark($('lgMark'));
+ var btn=$('profBtn'),pn=btn.querySelector('.pn'),bar=null,head=null;
+ function clean(t){try{return (t||'').replace(/^[^\p{L}\p{N}]+/u,'').trim()}catch(e){return (t||'').trim()}}
+ function close(){if(bar)bar.classList.remove('open');btn.setAttribute('aria-expanded','false')}
+ function sync(){
+  if(!bar)return;
+  var inl=bar.style.display,vis=inl!=='none'&&inl!=='';
+  btn.hidden=!vis;if(!vis)close();
+  var who=bar.querySelector('.cb-who'),nm=clean(who?who.textContent:'')||'প্রোফাইল';
+  if(pn.textContent!==nm)pn.textContent=nm;if(head){var hb=head.querySelector('b');if(hb.textContent!==nm)hb.textContent=nm}
+  var bad=/179,\s*38,\s*30/.test(bar.getAttribute('style')||'');
+  btn.classList.toggle('bad',bad);
+  [].forEach.call(bar.querySelectorAll('button'),function(k){
+   k.classList.toggle('mi-danger',/লগআউট/.test(k.textContent));
+   k.classList.toggle('mi-install',k.id==='installBtn');
+  });
+  var fs=$('fs');if(fs&&fs.parentNode!==bar)bar.appendChild(fs);
+ }
+ function init(){
+  bar=$('cloudBar');if(!bar)return false;
+  var sp=bar.querySelectorAll(':scope>span');
+  if(sp[0])sp[0].classList.add('cb-msg');if(sp[1])sp[1].classList.add('cb-who');
+  head=document.createElement('div');head.className='mh2';
+  head.innerHTML='<span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><div><b></b><small>আমার অ্যাকাউন্ট</small></div>';
+  bar.insertBefore(head,bar.firstChild);
+  new MutationObserver(sync).observe(bar,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['style']});
+  sync();return true;
+ }
+ var iv=setInterval(function(){if(init())clearInterval(iv)},250);
+ btn.addEventListener('click',function(e){e.stopPropagation();if(!bar)return;var o=bar.classList.toggle('open');btn.setAttribute('aria-expanded',o?'true':'false')});
+ document.addEventListener('click',function(e){if(!bar||!bar.classList.contains('open'))return;
+  if(e.target.closest('#profBtn'))return;
+  if(bar.contains(e.target)){if(e.target.closest('button'))setTimeout(close,60);return}
+  close()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+ window.addEventListener('resize',function(){});
+})();
+</script>
 <div class="tabs"><button id="t1" class="on">তথ্য দিন</button><button id="t2">রেজিস্টার / প্রিন্ট</button><button id="t3">বিশ্লেষণ</button></div>
 <main>
 <div id="entry">
