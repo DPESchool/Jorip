@@ -30,6 +30,18 @@ window.SCHOOL_CONFIG = {
     messagingSenderId: "203139566377",
     appId:             "1:203139566377:web:f3bb10f0d733bb97918538",
     measurementId:     "G-S6LBYH88YM"        // না থাকলে ফাঁকা "" রাখুন
+  },
+
+  /* ───── গ) "ডেভেলপার" পেজের শুরুর তথ্য ─────
+     অ্যাপে ঢুকে প্রোফাইল-মেনু → ডেভেলপার → ⚙️ চেপে অ্যাডমিন এগুলো (ছবিসহ) যেকোনো সময় বদলাতে পারেন।
+     একবার সেভ করলে অ্যাপের সংরক্ষিত তথ্যই দেখাবে, এই লেখাগুলো শুধু শুরুর মান। */
+  developer: {
+    name:   "মোঃ নাফিউল ইসলাম ফাহাদ",
+    post:   "সহকারী শিক্ষক",
+    school: "৯৪ নং পশ্চিম চরলাঠিমারা সরকারি প্রাথমিক বিদ্যালয়",
+    about:  "আইসিটি বিষয়ক সম্পাদক, প্রাথমিক শিক্ষক সমিতি, পাথরঘাটা, বরগুনা",
+    phone:  "",
+    email:  ""
   }
 };
 </script>
@@ -648,6 +660,58 @@ input[type=text],input[type=email],input[type=password],select,textarea{border-c
 #anaSw button,.gsw button,#allBox .sw button{border-color:var(--btn-line)!important;color:var(--ink)!important;background:#fff}
 #anaSw button.on,.gsw button.on,#allBox .sw button.on{background:var(--brand)!important;border-color:var(--brand)!important;color:#fff!important}
 .tb th,.gt th{background:#f2f5f7!important;color:var(--ink)}
+
+/* ==========================================================
+   ডেভেলপার পেজ (জরিপের সবুজ থিম)
+   ========================================================== */
+html.dv-lock,html.dv-lock body{overflow:hidden}
+#devPage{position:fixed;inset:0;z-index:100200;background:var(--bg);overflow:auto;display:none;-webkit-overflow-scrolling:touch}
+#devPage.on{display:block;animation:dvIn .18s ease-out}
+@keyframes dvIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.dv-top{position:sticky;top:0;z-index:5;height:56px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 14px;background:linear-gradient(135deg,var(--brand-d),var(--brand));color:#fff;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.dv-title{justify-self:center;font-size:17px;font-weight:700}
+.dv-back{justify-self:start;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.dv-back:hover{background:rgba(255,255,255,.26)}
+.dv-gear{justify-self:end;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.dv-gear svg{width:20px;height:20px}
+.dv-gear:hover{background:rgba(255,255,255,.28)}
+#devPage.editing .dv-gear{opacity:.4}
+.dv-wrap{max-width:720px;margin:0 auto;padding:0 0 48px}
+.dv-banner{background:linear-gradient(160deg,var(--brand-d),var(--brand));padding:36px 20px 74px;text-align:center;border-radius:0 0 28px 28px}
+.dv-av{width:116px;height:116px;border-radius:50%;object-fit:cover;border:4px solid rgba(255,255,255,.35);box-shadow:0 10px 28px rgba(0,0,0,.25);display:block;margin:0 auto;background:#fff}
+.dv-av.ph{display:grid;place-items:center;background:rgba(255,255,255,.16);color:#fff}
+.dv-av.ph svg{width:56px;height:56px}
+.dv-av.sm{width:84px;height:84px;border:3px solid var(--brand3);box-shadow:none;margin:0;flex:none}
+.dv-av.sm.ph{background:var(--brand2);color:var(--brand)}
+.dv-av.sm.ph svg{width:42px;height:42px}
+.dv-card{background:#fff;border:1px solid var(--line);border-radius:20px;margin:-44px 16px 0;padding:22px 18px;box-shadow:0 10px 30px rgba(16,24,40,.1);position:relative;text-align:center}
+.dv-name{font-size:22px;font-weight:800;color:var(--brand-d);line-height:1.3}
+.dv-post{margin-top:10px}
+.dv-post span{display:inline-block;background:linear-gradient(135deg,var(--brand),var(--brand-d));color:#fff;font-size:13.5px;font-weight:600;padding:5px 16px;border-radius:999px}
+.dv-line{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);color:var(--mute);font-size:15px;line-height:1.6}
+.dv-card>.dv-line:first-child{border-top:0;margin-top:0;padding-top:0}
+.dv-cts{display:flex;flex-direction:column;gap:10px;margin:16px}
+.dv-ct{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,.04);transition:background .15s,border-color .15s}
+.dv-ct:hover{background:var(--brand2);border-color:var(--brand3)}
+.dv-ct .ic{width:36px;height:36px;border-radius:10px;background:var(--brand2);display:grid;place-items:center;font-size:16px;flex:none}
+.dv-form{padding:18px 16px 0;display:flex;flex-direction:column;gap:14px}
+.dv-sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.dv-sec h3{margin:0 0 10px;font-size:16px;color:var(--brand-d)}
+.dv-sec input[type=text],.dv-sec input[type=email]{width:100%;margin-bottom:8px}
+.dv-ph{display:flex;align-items:center;gap:14px}
+.dv-ph .btn{padding:8px 12px!important;margin:0 4px 4px 0}
+.dv-hint{font-size:12.5px;color:var(--mute);margin-top:4px}
+.dv-fr{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.dv-fr input{flex:1;margin:0!important}
+.dv-x{flex:none;width:38px;height:38px;border-radius:10px;border:1.5px solid #f3c0bb;background:#fff;color:var(--warn);cursor:pointer;font-size:14px}
+.dv-x:hover{background:#fef3f2}
+.dv-acts{display:flex;gap:10px}
+.dv-acts .btn{flex:1}
+.dv-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-size:14.5px;opacity:0;pointer-events:none;transition:all .2s;z-index:6;max-width:90vw;text-align:center}
+.dv-toast.on{opacity:1;transform:translate(-50%,0)}
+#cloudBar button.mi-dev{order:-1;font-weight:600!important}
+@media screen and (min-width:1024px){.dv-top{height:62px;padding:0 28px}.dv-wrap{padding-top:24px}.dv-banner{border-radius:28px;margin:0 16px}.dv-card{margin-top:-48px}}
+@media print{#devPage{display:none!important}}
 </style>
 </head>
 <body>
@@ -681,6 +745,7 @@ input[type=text],input[type=email],input[type=password],select,textarea{border-c
   head=document.createElement('div');head.className='mh2';
   head.innerHTML='<span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><div><b></b><small>আমার অ্যাকাউন্ট</small></div>';
   bar.insertBefore(head,bar.firstChild);
+  var dv=document.createElement('button');dv.type='button';dv.className='mi-dev';dv.textContent='ডেভেলপার পরিচিতি';dv.addEventListener('click',function(){if(window.__openDev)window.__openDev()});bar.insertBefore(dv,head.nextSibling);
   new MutationObserver(sync).observe(bar,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['style']});
   sync();return true;
  }
@@ -2817,6 +2882,140 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
   };
   const t3 = document.getElementById('t3');
   if (t3) t3.addEventListener('click', () => window.__loadRegs(true));
+
+  /* ================= ডেভেলপার পেজ =================
+     খোলা: প্রোফাইল-মেনু → "ডেভেলপার" | সম্পাদনা: উপরের ⚙️ (শুধু অ্যাডমিন)
+     তথ্য থাকে Firestore-এর settings/developer ডকুমেন্টে; ছবি ছোট করে (৩২০px) ওখানেই জমা হয়। */
+  (function () {
+    var CFG = window.SCHOOL_CONFIG || {}, D0 = CFG.developer || {}, CK = 'dev-info-cache-v1';
+    function defaults() {
+      var f = [];
+      [['নাম', D0.name], ['পদবি', D0.post], ['বিদ্যালয়', D0.school], ['পরিচিতি', D0.about]].forEach(function (p) { if (p[1]) f.push({ label: p[0], value: p[1] }); });
+      return { photo: '', phone: D0.phone || '', email: D0.email || '', fields: f };
+    }
+    var info = defaults(), page = null, editing = false, tmp = null, tmpPhoto = '';
+    try { var c = JSON.parse(localStorage.getItem(CK) || 'null'); if (c && c.fields) info = c; } catch (e) {}
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); }
+    var PERSON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>';
+    var GEAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+
+    function load() {
+      return getDoc(doc(db, 'settings', 'developer')).then(function (s) {
+        if (s.exists()) { var d = s.data() || {}; info = { photo: d.photo || '', phone: d.phone || '', email: d.email || '', fields: (d.fields && d.fields.length) ? d.fields : defaults().fields }; try { localStorage.setItem(CK, JSON.stringify(info)); } catch (e) {} }
+      }).catch(function () {});
+    }
+    function toast(m) {
+      var t = page && page.querySelector('.dv-toast'); if (!t) return;
+      t.textContent = m; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('on'); }, 2600);
+    }
+    function avatar(src, cls) { return src ? '<img class="' + cls + '" src="' + esc(src) + '" alt="ডেভেলপারের ছবি">' : '<div class="' + cls + ' ph">' + PERSON + '</div>'; }
+
+    function renderView() {
+      var f = info.fields || [], h = '';
+      f.forEach(function (x, i) {
+        if (i === 0) h += '<div class="dv-name">' + esc(x.value) + '</div>';
+        else if (i === 1) h += '<div class="dv-post"><span>' + esc(x.value) + '</span></div>';
+        else h += '<div class="dv-line">' + esc(x.value) + '</div>';
+      });
+      var ct = '';
+      if (info.phone) ct += '<a class="dv-ct" href="tel:' + esc(info.phone) + '"><span class="ic">📞</span><span>' + esc(info.phone) + '</span></a>';
+      if (info.email) ct += '<a class="dv-ct" href="mailto:' + esc(info.email) + '"><span class="ic">📧</span><span>' + esc(info.email) + '</span></a>';
+      page.querySelector('#dvBody').innerHTML =
+        '<div class="dv-banner">' + avatar(info.photo, 'dv-av') + '</div>' +
+        '<div class="dv-card">' + (h || '<div class="dv-line">তথ্য এখনো দেওয়া হয়নি</div>') + '</div>' +
+        (ct ? '<div class="dv-cts">' + ct + '</div>' : '');
+    }
+
+    function fieldRows() {
+      return tmp.map(function (f, i) {
+        return '<div class="dv-fr"><input type="text" data-i="' + i + '" value="' + esc(f.value) + '" placeholder="' + (i === 0 ? 'নাম' : i === 1 ? 'পদবি' : 'অন্য তথ্য') + '"><button type="button" class="dv-x" data-del="' + i + '" aria-label="মুছুন">✕</button></div>';
+      }).join('');
+    }
+    function renderEdit() {
+      page.querySelector('#dvBody').innerHTML =
+        '<div class="dv-form">' +
+        '<div class="dv-sec"><h3>ছবি</h3><div class="dv-ph">' + avatar(tmpPhoto, 'dv-av sm') +
+        '<div><input type="file" id="dvFile" accept="image/*" hidden><button type="button" class="btn" id="dvPick">🖼️ ছবি বাছুন</button> ' + (tmpPhoto ? '<button type="button" class="btn" id="dvNoPhoto">সরান</button>' : '') + '<div class="dv-hint" id="dvPS">ছবি নিজে থেকে ছোট করে নেওয়া হবে</div></div></div></div>' +
+        '<div class="dv-sec"><h3>যোগাযোগ</h3><input type="text" id="dvPhone" inputmode="tel" value="' + esc(info.phone) + '" placeholder="ফোন নম্বর (যেমন 01700000000)"><input type="email" id="dvEmail" value="' + esc(info.email) + '" placeholder="ইমেইল"></div>' +
+        '<div class="dv-sec"><h3>তথ্য</h3><div class="dv-hint" style="margin:-4px 0 8px">প্রথমটি নাম, দ্বিতীয়টি পদবি হিসেবে দেখায়</div><div id="dvFields">' + fieldRows() + '</div><button type="button" class="btn" id="dvAdd">+ নতুন লাইন</button></div>' +
+        '<div class="dv-acts"><button type="button" class="btn fill" id="dvSave">✅ সেভ করুন</button><button type="button" class="btn" id="dvCancel">বাতিল</button></div></div>';
+    }
+    function setMode(e) {
+      editing = e; page.classList.toggle('editing', e);
+      page.querySelector('.dv-title').textContent = e ? 'তথ্য সম্পাদনা' : 'ডেভেলপার পরিচিতি';
+      if (e) renderEdit(); else renderView();
+      page.scrollTop = 0;
+    }
+    function resize(file, cb, err) {
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        var S = 320, c = document.createElement('canvas'); c.width = c.height = S; var x = c.getContext('2d');
+        var m = Math.min(im.width, im.height), sx = (im.width - m) / 2, sy = (im.height - m) / 2;
+        x.fillStyle = '#fff'; x.fillRect(0, 0, S, S); x.drawImage(im, sx, sy, m, m, 0, 0, S, S);
+        var q = 0.85, out = c.toDataURL('image/jpeg', q);
+        while (out.length > 110000 && q > 0.4) { q -= 0.1; out = c.toDataURL('image/jpeg', q); }
+        URL.revokeObjectURL(url); cb(out);
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); err(); };
+      im.src = url;
+    }
+    function save() {
+      if (!isAdmin) { toast('শুধু অ্যাডমিন সম্পাদনা করতে পারেন'); return; }
+      var fields = tmp.map(function (f) { return { label: f.label || '', value: (f.value || '').trim() }; }).filter(function (f) { return f.value; });
+      if (!fields.length) { toast('কমপক্ষে একটি তথ্য লিখুন'); return; }
+      var data = { fields: fields, phone: page.querySelector('#dvPhone').value.trim(), email: page.querySelector('#dvEmail').value.trim(), photo: tmpPhoto, at: Date.now() };
+      var b = page.querySelector('#dvSave'); b.disabled = true; b.textContent = 'সেভ হচ্ছে…';
+      setDoc(doc(db, 'settings', 'developer'), data).then(function () {
+        info = { photo: data.photo, phone: data.phone, email: data.email, fields: fields };
+        try { localStorage.setItem(CK, JSON.stringify(info)); } catch (e) {}
+        setMode(false); toast('✅ সেভ হয়েছে');
+      }).catch(function (e) { b.disabled = false; b.textContent = '✅ সেভ করুন'; toast('সেভ হয়নি: ' + ((e && e.code) || (e && e.message) || 'সমস্যা')); });
+    }
+    function build() {
+      page = document.createElement('div'); page.id = 'devPage'; page.setAttribute('role', 'dialog'); page.setAttribute('aria-label', 'ডেভেলপার পরিচিতি');
+      page.innerHTML = '<div class="dv-top"><button type="button" class="dv-back" id="dvBack">← ফিরে যান</button><b class="dv-title">ডেভেলপার পরিচিতি</b><button type="button" class="dv-gear" id="dvGear" aria-label="সম্পাদনা (শুধু অ্যাডমিন)">' + GEAR + '</button></div><div class="dv-wrap" id="dvBody"></div><div class="dv-toast" role="status"></div>';
+      document.body.appendChild(page);
+      page.addEventListener('click', function (e) {
+        var t = e.target.closest('button'); if (!t) return;
+        if (t.id === 'dvBack') { if (editing) setMode(false); else closeDev(); }
+        else if (t.id === 'dvGear') {
+          if (!isAdmin) { toast('শুধু অ্যাডমিন সম্পাদনা করতে পারেন'); return; }
+          if (!editing) { tmp = JSON.parse(JSON.stringify(info.fields)); while (tmp.length < 2) tmp.push({ label: '', value: '' }); tmpPhoto = info.photo || ''; setMode(true); }
+        }
+        else if (t.id === 'dvPick') page.querySelector('#dvFile').click();
+        else if (t.id === 'dvNoPhoto') { tmpPhoto = ''; keepInputs(); renderEdit(); }
+        else if (t.id === 'dvAdd') { keepInputs(); tmp.push({ label: '', value: '' }); renderEdit(); }
+        else if (t.dataset.del != null) { keepInputs(); tmp.splice(+t.dataset.del, 1); renderEdit(); }
+        else if (t.id === 'dvSave') save();
+        else if (t.id === 'dvCancel') setMode(false);
+      });
+      page.addEventListener('change', function (e) {
+        if (e.target.id !== 'dvFile' || !e.target.files[0]) return;
+        var st = page.querySelector('#dvPS'); st.textContent = '⏳ ছবি ছোট করা হচ্ছে…';
+        resize(e.target.files[0], function (d) { keepInputs(); tmpPhoto = d; renderEdit(); page.querySelector('#dvPS').textContent = '✅ ছবি তৈরি (' + Math.round(d.length / 1024) + ' KB)'; }, function () { st.textContent = '❌ ছবিটি পড়া যায়নি'; });
+      });
+      page.addEventListener('input', function (e) { if (e.target.dataset && e.target.dataset.i != null) tmp[+e.target.dataset.i].value = e.target.value; });
+    }
+    function keepInputs() {
+      var p = page.querySelector('#dvPhone'), m = page.querySelector('#dvEmail');
+      if (p) info.phone = p.value; if (m) info.email = m.value;
+    }
+    function openDev() {
+      if (!page) build();
+      editing = false; page.classList.remove('editing'); page.querySelector('.dv-title').textContent = 'ডেভেলপার পরিচিতি';
+      renderView(); page.classList.add('on'); document.documentElement.classList.add('dv-lock'); page.scrollTop = 0;
+      try { history.pushState({ dev: 1 }, ''); } catch (e) {}
+      load().then(function () { if (page.classList.contains('on') && !editing) renderView(); });
+    }
+    function closeDev(fromPop) {
+      if (!page || !page.classList.contains('on')) return;
+      page.classList.remove('on'); document.documentElement.classList.remove('dv-lock');
+      if (!fromPop) { try { if (history.state && history.state.dev) history.back(); } catch (e) {} }
+    }
+    window.addEventListener('popstate', function () { closeDev(true); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && page && page.classList.contains('on')) { if (editing) setMode(false); else closeDev(); } });
+    window.__openDev = openDev;
+  })();
 </script>
 
 </body>
