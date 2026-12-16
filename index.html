@@ -712,6 +712,37 @@ html.dv-lock,html.dv-lock body{overflow:hidden}
 #cloudBar button.mi-dev{order:-1;font-weight:600!important}
 @media screen and (min-width:1024px){.dv-top{height:62px;padding:0 28px}.dv-wrap{padding-top:24px}.dv-banner{border-radius:28px;margin:0 16px}.dv-card{margin-top:-48px}}
 @media print{#devPage{display:none!important}}
+
+/* ==========================================================
+   সার্বিক রেজিস্টার
+   ========================================================== */
+#vwSw{display:flex;gap:6px;margin:0 0 10px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+#vwSw button{flex:1;font:inherit;font-weight:600;font-size:15px;padding:10px 6px;border-radius:10px;border:0;background:transparent;color:var(--mute);cursor:pointer;transition:background .15s,color .15s}
+#vwSw button:hover{background:var(--brand2);color:var(--brand)}
+#vwSw button.on{background:linear-gradient(180deg,var(--brand),var(--brand-d));color:#fff;box-shadow:0 3px 10px color-mix(in srgb,var(--brand) 30%,transparent)}
+#vwBan{margin:0 0 10px;padding:10px 14px;border-radius:12px;background:var(--brand2);border:1px solid var(--brand3);color:var(--brand-d);font-size:14.5px;line-height:1.55}
+#vwOrd{margin:0 0 12px}
+#vwOrd .vo{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:4px 14px 12px}
+#vwOrd .vo>summary{cursor:pointer;font-weight:700;color:var(--ink);padding:10px 0;list-style:none}
+#vwOrd .vo>summary::-webkit-details-marker{display:none}
+#vwOrd .vo>summary::after{content:"▾";float:right;color:var(--mute)}
+#vwOrd .vo[open]>summary::after{content:"▴"}
+.vo-h{margin:0 0 8px;font-size:13.5px;color:var(--mute);line-height:1.5}
+.vo-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+.vo-row.bad{background:#fffaf0}
+.vo-n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand2);color:var(--brand);display:grid;place-items:center;font-weight:700;font-size:14px}
+.vo-t{flex:1;min-width:0}
+.vo-t b{display:block;font-size:15.5px;word-break:break-word}
+.vo-t small{display:block;color:var(--mute);font-size:12.8px;line-height:1.5}
+.vo-t small.w{color:#b45309;font-weight:600}
+#vwOrd .vo-st{flex:none;width:112px!important;margin:0 0 0 36px!important;padding:7px 8px!important;font-size:14px!important;text-align:center}
+.vo-b{flex:none;width:34px;height:34px;border-radius:10px;border:1.5px solid var(--btn-line);background:#fff;color:var(--ink);cursor:pointer;font-size:13px;padding:0}
+.vo-b:hover{background:var(--brand2);border-color:var(--brand3);color:var(--brand)}
+.vo-s{min-height:18px;margin-top:6px;font-size:13.5px;color:var(--brand)}
+.combmode #gen{display:none}
+.vo-row{flex-wrap:wrap}.vo-t{flex:1 1 calc(100% - 44px)}
+@media (min-width:700px){.vo-row{flex-wrap:nowrap}.vo-t{flex:1}#vwOrd .vo-st{margin-left:0!important}}
+@media print{#vwSw,#vwBan,#vwOrd{display:none!important}}
 </style>
 </head>
 <body>
@@ -2222,7 +2253,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
   const msg = document.createElement('span'), who = document.createElement('span');
   who.style.cssText = 'opacity:.85';
   const mkb = (t) => { const b = document.createElement('button'); b.textContent = t; b.style.cssText = 'font:inherit;padding:2px 8px;border-radius:6px;border:0;cursor:pointer'; return b };
-  const rb = mkb('ক্লাউড থেকে আনুন'), lb = mkb('লগআউট');
+  const rb = mkb('🔄 আমার তথ্য ক্লাউড থেকে নতুন করে নিন'), lb = mkb('লগআউট');
   bar.append(msg, who, rb, lb);
   document.body.appendChild(bar);
   const status = (t, bad) => { msg.textContent = t; bar.style.background = bad ? '#b3261e' : '#222'; };
@@ -2583,7 +2614,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
   };
   rb.onclick = async () => {
     if (!uid) return;
-    if (!(await ask('ক্লাউডের তথ্য দিয়ে এই ফোনের বর্তমান তথ্য বদলে যাবে।', '✔ হ্যাঁ, আনুন', 'বাতিল'))) return;
+    if (!(await ask((visiting ? ('"' + regName + '" এর') : 'আপনার নিজের') + ' রেজিস্টারের ক্লাউডে জমা থাকা কপিটি এই ফোনে নামানো হবে। এই ফোনের তথ্য সেই কপি দিয়ে বদলে যাবে। অন্য কোনো শিক্ষকের রেজিস্টার এতে বদলাবে না। ক্লাউডে এখনো সেভ হয়নি এমন লেখা হারিয়ে যেতে পারে।', '✔ হ্যাঁ, নতুন করে নিন', 'বাতিল'))) return;
     try { const s = await getDoc(doc(db, 'registers', ruid)); const u = ruid, v = visiting ? { uid: ruid, name: regName } : null; uid = null; ruid = null; await loadCloudAndReload(u, s.exists() ? s.data() : null, v ? { visit: v } : {}); }
     catch (e) { status('⚠ আনা যায়নি: ' + (e.code || e.message), true); }
   };
@@ -2850,7 +2881,8 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
     if (rerender) analyze();
   }
   const _show = show;
-  show = function (v) { if (COMB && v !== 'a') leaveCombined(false); return _show.apply(this, arguments); };
+  let COMBK = null;
+  show = function (v) { if (COMB && !(COMBK === 'reg' ? v === true : v === 'a')) leaveCombined(false); return _show.apply(this, arguments); };
 
   box.addEventListener('click', async e => {
     const vbtn = e.target.closest('.vis'); if (vbtn) { enterVisit(vbtn.dataset.u, vbtn.dataset.n); return; }
@@ -2882,6 +2914,159 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
   };
   const t3 = document.getElementById('t3');
   if (t3) t3.addEventListener('click', () => window.__loadRegs(true));
+
+  /* ================= সার্বিক রেজিস্টার (সব শিক্ষক, ক্রম অনুযায়ী একটানা নম্বর) =================
+     "রেজিস্টার / প্রিন্ট" ট্যাবের উপরের সুইচ থেকে খোলে। প্রতিটি শিক্ষকের নিজের রেজিস্টারে কিছু বদলায় না;
+     এটা হিসাব করে দেখানো একটা ভিউ। শিক্ষকের ক্রম settings/teacherOrder-এ জমা থাকে (শুধু অ্যাডমিন বদলাতে পারেন)। */
+  (function () {
+    var view = document.getElementById('view'); if (!view) return;
+    var CD = null, busy = false;
+    function N(x) { return typeof bn === 'function' ? bn(x) : String(x); }
+    function E(x) { x = (x == null ? '' : String(x)); return typeof en === 'function' ? en(x) : x; }
+    function X(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); }
+    function say(m) { if (window.__say) window.__say(m); }
+
+    view.insertAdjacentHTML('afterbegin',
+      '<div id="vwSw" class="noprint"><button type="button" data-v="own" class="on">📋 আমার রেজিস্টার</button><button type="button" data-v="all">👥 সার্বিক রেজিস্টার</button></div>' +
+      '<div id="vwBan" class="noprint" style="display:none"></div><div id="vwOrd" class="noprint" style="display:none"></div>');
+    var ban = document.getElementById('vwBan'), ordBox = document.getElementById('vwOrd');
+
+    function vwSet(m) { [].forEach.call(document.querySelectorAll('#vwSw button'), function (b) { b.classList.toggle('on', b.dataset.v === m); }); }
+
+    /* ---- হিসাব: প্রতিটি শিক্ষকের হোল্ডিং ও ক্রমিক নম্বরে আগের শিক্ষকদের পরিসীমা যোগ ---- */
+    function compute() {
+      var byId = {}; CD.teachers.forEach(function (t) { byId[t.id] = t; });
+      var ids = [];
+      (CD.order || []).forEach(function (id) { if (byId[id] && ids.indexOf(id) < 0) ids.push(id); });
+      CD.teachers.slice().sort(function (a, b) { return String(a.name).localeCompare(String(b.name), 'bn'); })
+        .forEach(function (t) { if (ids.indexOf(t.id) < 0) ids.push(t.id); });
+      var hc = 0, sc = 0, all = [];
+      ids.forEach(function (id) {
+        var t = byId[id], ov = parseInt(E((CD.hold || {})[id]), 10);
+        var hOff = ov > 0 ? ov - 1 : hc, sOff = sc;
+        t.clash = ov > 0 && ov <= hc && t.fams.length > 0;
+        t.hFrom = t.fams.length ? hOff + 1 : 0; t.hTo = hOff + (t.fams.length ? t.holdMax : 0);
+        t.sFrom = t.fams.length ? sOff + 1 : 0; t.sTo = sOff + t.serMax;
+        hc = hOff + (t.fams.length ? t.holdMax : 0);
+        sc = t.sTo;
+        t.fams.forEach(function (f) {
+          var c = JSON.parse(JSON.stringify(f.d)); delete c.order;
+          if (f.h != null) c.hold = String(f.h + hOff);
+          c.start = String(f.s + sOff);
+          all.push(c);
+        });
+      });
+      CD.ids = ids; return all;
+    }
+
+    function load() {
+      return Promise.all([
+        getDocs(collection(db, 'registers')),
+        getDocs(collectionGroup(db, 'families')),
+        getDoc(doc(db, 'settings', 'teacherOrder')).catch(function () { return null; })
+      ]).then(function (r) {
+        var names = {}, by = {}, keys = {};
+        r[0].forEach(function (d) { var x = d.data() || {}; names[d.id] = x.name || x.email || '—'; keys[d.id] = 1; });
+        r[1].forEach(function (d) { var p = d.ref && d.ref.parent && d.ref.parent.parent; if (!p) return; (by[p.id] = by[p.id] || []).push(d.data()); keys[p.id] = 1; });
+        var teachers = Object.keys(keys).map(function (id) {
+          var fams = (by[id] || []).slice().sort(function (a, b) { return (+a.order || 0) - (+b.order || 0); });
+          var n = 1, mh = 0;
+          var list = fams.map(function (d) {
+            var sv = parseInt(E(d.start), 10), st = isNaN(sv) ? n : sv; n = st + (d.members || []).length;
+            var hs = E(d.hold).trim(), hv = /^\d+$/.test(hs) ? parseInt(hs, 10) : null; if (hv != null && hv > mh) mh = hv;
+            return { d: d, h: hv, s: st };
+          });
+          return { id: id, name: names[id] || '—', fams: list, holdMax: mh || list.length, serMax: n - 1 };
+        });
+        var o = (r[2] && r[2].exists && r[2].exists()) ? (r[2].data() || {}) : {};
+        CD = { teachers: teachers, order: o.order || [], hold: o.hold || {}, msg: '' };
+      });
+    }
+
+    function applyView() {
+      var fams = compute();
+      S = { meta: S.meta, families: fams, gov: S.gov || { v: {} } };
+      renderPanel(); sheet();
+    }
+    function enter() {
+      if (!uid || !ruid) { say('আগে লগইন করুন'); return; }
+      if (busy || COMBK === 'reg') return; busy = true;
+      ban.style.display = 'block'; ban.textContent = '⏳ সব শিক্ষকের তথ্য আনা হচ্ছে…';
+      load().then(function () {
+        if (!COMB) COMB = { S: S };
+        COMBK = 'reg';
+        S = { meta: Object.assign({}, COMB.S.meta, { start: '1' }), families: [], gov: { v: {} } };
+        view.classList.add('combmode'); vwSet('all'); if (hintEl) hintEl.textContent = '🔒 সার্বিক রেজিস্টার শুধু দেখা, প্রিন্ট ও ডাউনলোডের জন্য।';
+        ban.innerHTML = '👥 <b>সার্বিক রেজিস্টার</b> — সব শিক্ষকের পরিবার ক্রম অনুযায়ী একসাথে। হোল্ডিং ও ক্রমিক নম্বর আগের শিক্ষকের পর থেকে চলছে। এখানে সম্পাদনা করা যায় না; বদলাতে "আমার রেজিস্টার"-এ ফিরুন।';
+        ordBox.style.display = 'block';
+        applyView();
+      }).catch(function (e) { ban.style.display = 'none'; say('সার্বিক রেজিস্টার আনা যায়নি: ' + ((e && (e.code || e.message)) || '')); })
+        .then(function () { busy = false; });
+    }
+    var hintEl = view.querySelector('.row.noprint .hint'), hintOrig = hintEl ? hintEl.textContent : '';
+    function resetUi() { if (hintEl) hintEl.textContent = hintOrig; view.classList.remove('combmode'); vwSet('own'); ban.style.display = 'none'; ordBox.style.display = 'none'; }
+    function leave() {
+      if (COMB && COMBK === 'reg') { leaveCombined(false); COMBK = null; }
+      resetUi(); if (view.style.display === 'block') sheet();
+    }
+
+    function persist() {
+      return setDoc(doc(db, 'settings', 'teacherOrder'), { order: CD.ids.slice(), hold: CD.hold, at: Date.now() })
+        .then(function () { CD.msg = '✓ সেভ হয়েছে'; })
+        .catch(function (e) { CD.msg = '⚠ সেভ হয়নি: ' + ((e && (e.code || e.message)) || 'সমস্যা'); });
+    }
+    function renderPanel() {
+      if (!CD) return;
+      var adm = !!isAdmin, byId = {}; CD.teachers.forEach(function (t) { byId[t.id] = t; });
+      var h = '<details open class="vo"><summary>🔢 শিক্ষকের ক্রম ও নম্বরের পরিসীমা</summary><p class="vo-h">' +
+        (adm ? '▲ ▼ চেপে শিক্ষকের ক্রম বদলান। "শুরুর নং" ফাঁকা রাখলে আগের শিক্ষকের পর থেকে নিজে চলবে; লিখলে ওই নম্বর থেকে শুরু হবে।' : 'শিক্ষকদের ক্রম অ্যাডমিন ঠিক করেন।') + '</p><div class="vo-list">';
+      CD.ids.forEach(function (id, i) {
+        var t = byId[id];
+        var rg = t.fams.length ? 'হোল্ডিং ' + N(t.hFrom) + '–' + N(t.hTo) + ' · ক্রমিক ' + N(t.sFrom) + '–' + N(t.sTo) + ' · পরিবার ' + N(t.fams.length) : 'এখনো কোনো পরিবার নেই';
+        h += '<div class="vo-row' + (t.clash ? ' bad' : '') + '"><span class="vo-n">' + N(i + 1) + '</span><div class="vo-t"><b>' + X(t.name) + '</b><small>' + rg + '</small>' +
+          (t.clash ? '<small class="w">⚠ আগের শিক্ষকের নম্বরের সাথে মিলে যাচ্ছে</small>' : '') + '</div>';
+        if (adm) h += '<input class="vo-st" type="text" inputmode="numeric" data-id="' + X(id) + '" placeholder="শুরুর নং" value="' + X((CD.hold || {})[id] || '') + '"><button type="button" class="vo-b" data-up="' + i + '" aria-label="উপরে">▲</button><button type="button" class="vo-b" data-dn="' + i + '" aria-label="নিচে">▼</button>';
+        h += '</div>';
+      });
+      h += '</div><div class="vo-s">' + X(CD.msg) + '</div></details>';
+      ordBox.innerHTML = h;
+    }
+    function change() { CD.msg = 'সেভ হচ্ছে…'; applyView(); persist().then(function () { renderPanel(); }); }
+
+    ordBox.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || !isAdmin) return;
+      var i = b.dataset.up != null ? +b.dataset.up : b.dataset.dn != null ? +b.dataset.dn : -1; if (i < 0) return;
+      var j = b.dataset.up != null ? i - 1 : i + 1; if (j < 0 || j >= CD.ids.length) return;
+      var t = CD.ids[i]; CD.ids[i] = CD.ids[j]; CD.ids[j] = t; CD.order = CD.ids.slice(); change();
+    });
+    ordBox.addEventListener('change', function (e) {
+      var inp = e.target.closest('.vo-st'); if (!inp || !isAdmin) return;
+      var v = E(inp.value).replace(/\D/g, '');
+      if (v) CD.hold[inp.dataset.id] = v; else delete CD.hold[inp.dataset.id];
+      CD.order = CD.ids.slice(); change();
+    });
+    document.getElementById('vwSw').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.v === 'all') enter(); else leave();
+    });
+
+    /* সার্বিক ভিউতে ঘরে চাপলে সম্পাদনা খুলবে না */
+    document.getElementById('sheet').addEventListener('click', function (e) {
+      if (COMBK !== 'reg') return;
+      e.stopPropagation(); e.stopImmediatePropagation(); e.preventDefault();
+      say('সার্বিক রেজিস্টারে সম্পাদনা করা যায় না। নিজের রেজিস্টারে ফিরে বদলান।');
+    }, true);
+
+    /* শিরোনামে "(সার্বিক)" */
+    var _sh = sheet;
+    sheet = function () {
+      _sh.apply(this, arguments);
+      if (COMBK === 'reg') { var h3 = document.querySelector('#sheet .sh1 h3'); if (h3 && h3.firstChild && h3.firstChild.nodeType === 3) h3.firstChild.nodeValue = 'প্রাথমিক শিশু জরিপ রেজিস্টার (সার্বিক)'; }
+    };
+    /* অন্য ট্যাবে গেলে নিজের রেজিস্টারে ফেরা */
+    var _sw = show;
+    show = function (v) { var was = COMBK === 'reg'; var r = _sw.apply(this, arguments); if (was && !COMB) { COMBK = null; resetUi(); } return r; };
+  })();
 
   /* ================= ডেভেলপার পেজ =================
      খোলা: প্রোফাইল-মেনু → "ডেভেলপার" | সম্পাদনা: উপরের ⚙️ (শুধু অ্যাডমিন)
