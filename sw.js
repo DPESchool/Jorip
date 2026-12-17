@@ -1,6 +1,6 @@
 /* Service Worker — অ্যাপ ইনস্টল ও অফলাইনে খোলার জন্য
    অ্যাপে কোনো বদল আনলে নিচের VERSION সংখ্যাটা বাড়িয়ে দিন (যেমন v2.0.1), তাহলে সবার ফোনে নতুন কপি যাবে। */
-const VERSION = 'v2.0.0';
+const VERSION = 'v2.5.0';
 const PREFIX = 'school-app::' + self.registration.scope + '::';
 const CACHE = PREFIX + VERSION;
 /* শুধু এই দুটো জরুরি। অন্য ফাইল না থাকলেও ইনস্টল আটকাবে না। */

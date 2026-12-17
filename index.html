@@ -743,6 +743,50 @@ html.dv-lock,html.dv-lock body{overflow:hidden}
 .vo-row{flex-wrap:wrap}.vo-t{flex:1 1 calc(100% - 44px)}
 @media (min-width:700px){.vo-row{flex-wrap:nowrap}.vo-t{flex:1}#vwOrd .vo-st{margin-left:0!important}}
 @media print{#vwSw,#vwBan,#vwOrd{display:none!important}}
+
+/* ---------- দৃশ্যমান সাল ---------- */
+.yr-chip{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 10px;padding:9px 14px;border-radius:14px;background:linear-gradient(135deg,var(--brand2),#fff);border:1px solid var(--brand3);color:var(--brand-d)}
+.yr-chip b{font-size:17px;color:var(--brand)}
+.yr-chip small{color:var(--mute);font-size:12.5px;line-height:1.4}
+.yr-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,24px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:14px;font-size:14.5px;opacity:0;pointer-events:none;transition:all .25s;z-index:100300;max-width:92vw;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.yr-toast.on{opacity:1;transform:translate(-50%,0)}
+.dv-yrb{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+@media print{.yr-chip,.yr-toast{display:none!important}}
+</style>
+<style id="entry-clear">
+#fams .fam{position:relative;margin-bottom:18px!important;border:2px solid #0f6b4f!important;border-left-width:8px!important;border-radius:14px!important}
+#fams .fam:nth-child(even){border-color:#1d4ed8!important}
+#fams .fam .fsum{padding:12px 64px 12px 10px;min-height:66px}
+#fams .fam:nth-child(odd)>.fsum{background:#e7f5ee!important}
+#fams .fam:nth-child(even)>.fsum{background:#e8effd!important}
+#fams .fam.sel>.fsum{background:#dbeafe!important}
+#fams .fam.o{border-width:3px!important;border-left-width:8px!important}
+#fams input[type=tel]{width:100%;box-sizing:border-box;padding:12px 14px;font:inherit;font-size:17px;border:1.5px solid #cbd5e1;border-radius:12px;background:#fff}
+#ask2{position:fixed;inset:0;z-index:100060;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+#ask2 .a2{background:#fff;color:#111;border-radius:14px;padding:16px;width:100%;max-width:360px}
+#ask2 input{width:100%;box-sizing:border-box;padding:12px;font-size:18px;border:2px solid #b91c1c;border-radius:10px}
+#ask2 .a2r{display:flex;gap:8px;margin-top:12px}#ask2 .a2r button{flex:1}#ask2 button:disabled{opacity:.4}
+#fams .fh .x{width:auto;padding:6px 10px;font-size:14px;white-space:nowrap}
+#trashB{margin:8px 0}
+#trashV{display:none;position:fixed;inset:0;z-index:100030;background:#f8fafc;overflow:auto}
+#trashV .th{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#fff;border-bottom:1px solid #cbd5e1}
+#trashV .ti{margin:10px;padding:10px;background:#fff;border:1.5px solid #94a3b8;border-radius:12px}
+#trashV .ti small{display:block;color:#64748b;margin:2px 0 8px}
+#fams .callb{position:absolute;top:10px;right:10px;width:46px;height:46px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;font-size:21px;text-decoration:none;background:#16a34a;cursor:pointer;padding:0}
+#fams .callb.no{background:#e5e7eb;filter:grayscale(1)}
+#fams .fbody{background:#eef1f4}
+#fams .mem{background:#fff!important;border:1.5px solid #94a3b8!important;border-radius:12px!important;margin:0 0 18px!important;padding:0 10px 12px!important;overflow:hidden}
+#fams .mem>.mh{margin:0 -10px 8px;padding:8px 10px;background:#334155;color:#fff;display:flex;align-items:center;gap:8px}
+#fams .mem>.mh .mnm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fams .mem>.mh .x{background:#fff;border-radius:8px}
+#fams .mem.pend{opacity:.75;border:2px dashed #dc2626!important}
+#fams .mem.pend>.mh{background:#b91c1c}
+#fams .mem.pend>:not(.mh):not(.pmsg){display:none}
+#fams .pmsg{color:#b91c1c;font-weight:600;margin:4px 0}
+#fams .fam.pendf>.fbody{outline:3px dashed #dc2626;outline-offset:-6px}
+#savebar{position:fixed;left:8px;right:8px;bottom:56px;z-index:9000;display:none;gap:8px;align-items:center;flex-wrap:wrap;padding:10px;border-radius:14px;background:#fff;border:2px solid #dc2626;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#savebar span{flex:1 1 100%;font-weight:600;color:#b91c1c}
+#savebar button{flex:1}
 </style>
 </head>
 <body>
@@ -759,12 +803,12 @@ html.dv-lock,html.dv-lock body{overflow:hidden}
   if(!bar)return;
   var inl=bar.style.display,vis=inl!=='none'&&inl!=='';
   btn.hidden=!vis;if(!vis)close();
-  var who=bar.querySelector('.cb-who'),nm=clean(who?who.textContent:'')||'প্রোফাইল';
+  var who=bar.querySelector('.cb-who'),nm=clean(who?who.textContent:'')||'Profile';
   if(pn.textContent!==nm)pn.textContent=nm;if(head){var hb=head.querySelector('b');if(hb.textContent!==nm)hb.textContent=nm}
   var bad=/179,\s*38,\s*30/.test(bar.getAttribute('style')||'');
   btn.classList.toggle('bad',bad);
   [].forEach.call(bar.querySelectorAll('button'),function(k){
-   k.classList.toggle('mi-danger',/লগআউট/.test(k.textContent));
+   k.classList.toggle('mi-danger',/Logout/.test(k.textContent));
    k.classList.toggle('mi-install',k.id==='installBtn');
   });
   var fs=$('fs');if(fs&&fs.parentNode!==bar)bar.appendChild(fs);
@@ -776,7 +820,7 @@ html.dv-lock,html.dv-lock body{overflow:hidden}
   head=document.createElement('div');head.className='mh2';
   head.innerHTML='<span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><div><b></b><small>আমার অ্যাকাউন্ট</small></div>';
   bar.insertBefore(head,bar.firstChild);
-  var dv=document.createElement('button');dv.type='button';dv.className='mi-dev';dv.textContent='ডেভেলপার পরিচিতি';dv.addEventListener('click',function(){if(window.__openDev)window.__openDev()});bar.insertBefore(dv,head.nextSibling);
+  var dv=document.createElement('button');dv.type='button';dv.className='mi-dev';dv.textContent='Developer Info';dv.addEventListener('click',function(){if(window.__openDev)window.__openDev()});bar.insertBefore(dv,head.nextSibling);
   new MutationObserver(sync).observe(bar,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['style']});
   sync();return true;
  }
@@ -790,14 +834,14 @@ html.dv-lock,html.dv-lock body{overflow:hidden}
  window.addEventListener('resize',function(){});
 })();
 </script>
-<div class="tabs"><button id="t1" class="on">তথ্য দিন</button><button id="t2">রেজিস্টার / প্রিন্ট</button><button id="t3">বিশ্লেষণ</button></div>
+<div class="tabs"><button id="t1" class="on">Data Entry</button><button id="t2">Register / Print</button><button id="t3">Analysis</button></div>
 <main>
 <div id="entry">
  <div id="stats"></div>
  <div class="card" style="padding:10px"><div style="display:flex;gap:8px"><input type="text" id="srch" placeholder="🔍 হোল্ডিং / ক্রমিক নং / নাম দিয়ে খুঁজুন" autocomplete="off"><button class="btn" id="srchX" style="flex:none;display:none" aria-label="মুছুন">✕</button></div><div class="hint" id="srchInfo" style="margin:6px 0 0;display:none"></div></div>
  <div id="fams"></div>
- <button class="btn fill full" id="addF">+ নতুন পরিবার যোগ করুন</button>
- <div class="row" style="margin-top:12px"><button class="btn" id="toView">রেজিস্টার দেখুন</button><button class="btn" id="reset" style="color:var(--warn);border-color:var(--warn)">সব মুছুন</button></div>
+ <button class="btn fill full" id="addF">+ Add New Family</button>
+ <div class="row" style="margin-top:12px"><button class="btn" id="toView">View Register</button><button class="btn" id="reset" style="color:var(--warn);border-color:var(--warn)">Delete All</button></div>
 </div>
 <div id="view">
  <details class="card noprint" id="gen"><summary style="font-weight:600;color:var(--brand)">সাধারণ তথ্য (বিদ্যালয়, গ্রাম, ওয়ার্ড...)</summary>
@@ -808,13 +852,13 @@ html.dv-lock,html.dv-lock body{overflow:hidden}
   <div class="g2"><div><label>বিভাগ</label><input type="text" data-meta="division"></div><div><label>সন</label><input type="text" data-meta="year" inputmode="numeric"></div></div>
   <label>তারিখ</label><input type="text" data-meta="date" placeholder="দিন/মাস/সাল">
  </details>
- <div class="row noprint"><button class="btn fill" id="pdf">PDF ডাউনলোড</button><button class="btn" id="prt">প্রিন্ট</button><button class="btn" id="word">Word (.doc)</button><button class="btn" id="xls">Excel (.xls)</button></div>
+ <div class="row noprint"><button class="btn fill" id="pdf">Download PDF</button><button class="btn" id="prt">Print</button><button class="btn" id="word">Word (.doc)</button><button class="btn" id="xls">Excel (.xls)</button></div>
  <div class="row noprint" style="align-items:center"><span class="hint" style="margin:0;flex:2">✏️ যেকোনো ঘরে চাপ দিয়ে এডিট করুন। ✓ ঘরে চাপলে টিক বদলাবে।</span><button class="btn" id="zOut" style="flex:none;padding:8px 14px">−</button><button class="btn" id="zIn" style="flex:none;padding:8px 14px">+</button></div>
- <p class="hint noprint">পুরো ফর্ম এক পাতায় ফোনের মাপে ছোট করে দেখানো হয়। PDF ও প্রিন্ট হবে A4 আড়াআড়ি পাতায়। ডাউনলোড কাজ না করলে "প্রিন্ট" চেপে "Save as PDF" বেছে নিন।</p>
+ <p class="hint noprint">পুরো ফর্ম এক পাতায় ফোনের মাপে ছোট করে দেখানো হয়। PDF ও প্রিন্ট হবে A4 আড়াআড়ি পাতায়। ডাউনলোড কাজ না করলে "Print" চেপে "Save as PDF" বেছে নিন।</p>
  <div class="wrap"><div id="sheet"></div></div>
 </div>
 <div id="ana">
- <div id="anaSw" class="noprint"><button type="button" data-mode="gov" class="on">🏛 সরকারি ছক (ক খ গ ঘ)</button><button type="button" data-mode="gen">📊 সাধারণ হিসাব</button></div>
+ <div id="anaSw" class="noprint"><button type="button" data-mode="gov" class="on">🏛 Govt. Forms</button><button type="button" data-mode="gen">📊 Summary</button></div>
 <div id="anaGen" style="display:none">
  <div class="card"><h2>সারসংক্ষেপ</h2><div class="sc" id="sumB"></div></div>
  <div class="card"><h2>বয়স অনুযায়ী কতজন</h2><label>বয়সের গ্রুপ (কমা দিয়ে, যেমন ০-৫,৬-১০)</label><input type="text" id="aGroups" value="0-5,6-10,11-14,15-17,18-35,36-59,60-120"><div style="overflow:auto" id="ageB"></div></div>
@@ -832,7 +876,7 @@ html.dv-lock,html.dv-lock body{overflow:hidden}
 <div id="gov"></div>
 </div>
 </main>
-<div id="ed" style="display:none"><div class="edc"><div id="edT" class="edt"></div><input type="text" id="edI" autocomplete="off"><div class="row" style="margin-top:12px"><button class="btn" id="edC">বাতিল</button><button class="btn fill" id="edS">সংরক্ষণ</button></div></div></div>
+<div id="ed" style="display:none"><div class="edc"><div id="edT" class="edt"></div><input type="text" id="edI" autocomplete="off"><div class="row" style="margin-top:12px"><button class="btn" id="edC">Cancel</button><button class="btn fill" id="edS">Save</button></div></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script>
@@ -851,12 +895,12 @@ try{localStorage.setItem('jorip-seed-id','seed-p1-20261207');localStorage.setIte
   +'<input id="gEmail" type="email" autocomplete="username" placeholder="ইমেইল" style="'+IN+'">'
   +'<input id="gPass" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড" style="'+IN+'">'
   +'<div id="gErr" style="color:#b3261e;font-size:15px;margin-bottom:8px;display:none"></div>'
-  +'<button id="gGo" type="button" style="width:100%;font:inherit;font-size:18px;font-weight:600;padding:12px;border:0;border-radius:10px;background:var(--brand);color:#fff;cursor:pointer">লগইন</button>'
-  +'<button id="gForgot" type="button" style="width:100%;font:inherit;font-size:14px;padding:10px;border:0;background:none;color:#1d4ed8;cursor:pointer;margin-top:4px">পাসওয়ার্ড ভুলে গেছেন?</button>'
-  +'<button id="gSwitch" type="button" style="width:100%;font:inherit;font-size:15px;font-weight:600;padding:10px;border:1.5px solid var(--brand);border-radius:10px;background:#fff;color:var(--brand);cursor:pointer;margin-top:6px">নতুন শিক্ষক? অ্যাকাউন্ট খুলুন</button>'
+  +'<button id="gGo" type="button" style="width:100%;font:inherit;font-size:18px;font-weight:600;padding:12px;border:0;border-radius:10px;background:var(--brand);color:#fff;cursor:pointer">Login</button>'
+  +'<button id="gForgot" type="button" style="width:100%;font:inherit;font-size:14px;padding:10px;border:0;background:none;color:#1d4ed8;cursor:pointer;margin-top:4px">Forgot Password?</button>'
+  +'<button id="gSwitch" type="button" style="width:100%;font:inherit;font-size:15px;font-weight:600;padding:10px;border:1.5px solid var(--brand);border-radius:10px;background:#fff;color:var(--brand);cursor:pointer;margin-top:6px">New Teacher? Sign Up</button>'
   +'</div>'
   +'<div id="gPanel" style="display:none"><div id="gPText" style="white-space:pre-wrap;margin-bottom:12px;font-size:16px;color:#222;line-height:1.55"></div><div id="gPBtns"></div></div>'
-  +'<button id="gOff" type="button" style="display:none;width:100%;font:inherit;font-size:15px;padding:10px;border:1.5px solid var(--brand);border-radius:10px;background:#fff;color:var(--brand);cursor:pointer;margin-top:8px">অফলাইনে চালান (শুধু এই ফোনের তথ্য)</button>'
+  +'<button id="gOff" type="button" style="display:none;width:100%;font:inherit;font-size:15px;padding:10px;border:1.5px solid var(--brand);border-radius:10px;background:#fff;color:var(--brand);cursor:pointer;margin-top:8px">Use Offline</button>'
   +'</div>';
  document.documentElement.appendChild(g);
   (function(){var C=window.SCHOOL_CONFIG;document.getElementById('gName2').textContent=C.appName;document.getElementById('gSub').textContent=C.schoolName||'';window.__brandMark(document.getElementById('gMark'))})();
@@ -864,9 +908,9 @@ try{localStorage.setItem('jorip-seed-id','seed-p1-20261207');localStorage.setIte
  var mode='login';
  function setMode(m){mode=m;
   $('gName').style.display=m==='signup'?'block':'none';
-  $('gGo').textContent=m==='signup'?'অ্যাকাউন্ট খুলুন':'লগইন';
+  $('gGo').textContent=m==='signup'?'Sign Up':'Login';
   $('gForgot').style.display=m==='signup'?'none':'block';
-  $('gSwitch').textContent=m==='signup'?'আগে থেকেই অ্যাকাউন্ট আছে? লগইন করুন':'নতুন শিক্ষক? অ্যাকাউন্ট খুলুন';
+  $('gSwitch').textContent=m==='signup'?'Already have an account? Login':'New Teacher? Sign Up';
   $('gPass').setAttribute('autocomplete',m==='signup'?'new-password':'current-password');
   $('gMsg').textContent=m==='signup'?'নতুন অ্যাকাউন্ট খুলুন (অ্যাডমিনের অনুমোদন লাগবে)':'আপনার ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন';
  }
@@ -924,7 +968,7 @@ function render(){
    const head=m===0;
    const rel=head?'<span class="badge" style="background:var(--brand);color:#fff">পরিবার প্রধান</span>':'';
    const auto=autoFather(f,m);
-   const h=`<div class="mem ${head?'':'sub'}"><div class="mh"><span class="badge">ক্রমিক ${bn(n++)}</span>${rel}${head?'':`<button class="x" data-act="delm" data-f="${f}" data-m="${m}" aria-label="সদস্য মুছুন">✕</button>`}</div>
+   const h=`<div class="mem ${head?'':'sub'}"><div class="mh"><span class="badge">ক্রমিক ${bn(n++)}</span>${rel}${head?(S.families[f].members.length>1?`<button class="x" data-act="delh" data-f="${f}" data-m="${m}" aria-label="পরিবার প্রধানকে বাদ দিন" title="পরিবার প্রধান বাদ (মৃত/স্থানান্তর)">✕</button>`:''):`<button class="x" data-act="delm" data-f="${f}" data-m="${m}" aria-label="সদস্য মুছুন">✕</button>`}</div>
    ${inp(f,m,'name',head?'পরিবার প্রধানের নাম':'সদস্যের নাম')}
    <div class="fw">${inp(f,m,'father','পিতা/স্বামীর নাম','চাপ দিয়ে নাম বেছে নিন বা নিজে লিখুন')}<div class="panel"></div></div>
    ${seg(f,m,'gender','লিঙ্গ',['পুরুষ','মহিলা'])}
@@ -937,7 +981,7 @@ function render(){
    ${inp(f,m,'note','মন্তব্য')}</div>`;
    return h;
   }).join('');
-  return `<section class="fam"><div class="fh"><b style="flex:1">পরিবার ${bn(f+1)}</b><button class="x" data-act="delf" data-f="${f}" aria-label="পরিবার মুছুন">🗑</button></div><div class="g2 fr"><div><label class="hl">🏠 হোল্ডিং/পরিবার নং</label><input type="text" class="hold" data-f="${f}" data-k="hold" value="${esc(fam.hold)}" inputmode="numeric"></div><div><label>ক্রমিক নং (প্রথম সদস্যের)</label><input type="text" data-f="${f}" data-k="start" value="${esc(fam.start||'')}" placeholder="${bn(SR[f])}" inputmode="numeric"></div></div><div style="height:10px"></div>${ms}<button class="btn full" data-act="addm" data-f="${f}">+ এই পরিবারের আরেক সদস্য যোগ করুন</button></section>`;
+  return `<section class="fam"><div class="fh"><b style="flex:1">পরিবার ${bn(f+1)}</b><button class="x" data-act="delf" data-f="${f}" aria-label="হোল্ডিং মুছুন">🗑 Delete Holding</button></div><div class="g2 fr"><div><label class="hl">🏠 হোল্ডিং/পরিবার নং</label><input type="text" class="hold" data-f="${f}" data-k="hold" value="${esc(fam.hold)}" inputmode="numeric"></div><div><label>ক্রমিক নং (প্রথম সদস্যের)</label><input type="text" data-f="${f}" data-k="start" value="${esc(fam.start||'')}" placeholder="${bn(SR[f])}" inputmode="numeric"></div></div><div style="height:10px"></div>${ms}<button class="btn full" data-act="addm" data-f="${f}">+ Add Member</button></section>`;
  }).join('');
 }
 function autoFather(f,m){
@@ -958,7 +1002,7 @@ const root=$('fams');
 root.addEventListener('input',e=>{
  const t=e.target,k=t.dataset.k;if(!k)return;
  const f=+t.dataset.f,fam=S.families[f];
- if(k==='hold'||k==='start'){fam[k]=t.value;save();return}
+ if(k==='hold'||k==='start'||k==='phone'){fam[k]=t.value;save();return}
  const m=+t.dataset.m,mem=fam.members[m];
  mem[k]=t.value;
  if(k==='rel'){
@@ -980,8 +1024,7 @@ root.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b)return;
  const f=+b.dataset.f,a=b.dataset.act;
  if(a==='addm'){S.families[f].members.push(newM());save();render();const ms=root.querySelectorAll('.fam')[f].querySelectorAll('.mem');ms[ms.length-1].scrollIntoView({behavior:'smooth',block:'start'})}
- if(a==='delm'){if(confirm('এই সদস্য মুছবেন?')){S.families[f].members.splice(+b.dataset.m,1);save();render()}}
- if(a==='delf'){if(confirm('পুরো পরিবার মুছবেন?')){S.families.splice(f,1);if(!S.families.length)S.families.push({hold:'',members:[newM('প্রধান')]});save();render()}}
+
 });
 $('addF').onclick=()=>{S.families.push({hold:'',members:[newM('প্রধান')]});save();render();const fs=document.querySelectorAll('.fam');fs[fs.length-1].scrollIntoView({behavior:'smooth'})};
 $('reset').onclick=()=>{if(confirm('সব তথ্য মুছে ফেলবেন?')){S={meta:{},families:[{hold:'',members:[newM('প্রধান')]}]};save();bindMeta();render()}};
@@ -1201,6 +1244,8 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
 /* ===== তথ্য দিন অংশ: ভাঁজ করা পরিবার, স্থির তথ্য-পট্টি, আরও তথ্য, যাচাই চিহ্ন ===== */
 (function(){
  let OPEN=null,ONLYW=false;const MORE=new WeakSet();
+ const PDEL=new Set(),PFAM=new Set();
+ const tel=v=>en(v||'').replace(/[^\d+]/g,'');
  const GKEYS=['name','father','gender','dob','age','job','income','able','inst','cls','edu','read','note'];
  const JOBS=['কৃষক','জেলে','গৃহিণী','দিনমজুর','ব্যবসা','চাকুরী','ছাত্র','ছাত্রী','পড়াশুনা','শিক্ষক','খামারী'];
  const CLS=['প্রাক','শিশু','১ম','২য়','৩য়','৪র্থ','৫ম','৬ষ্ঠ','৭ম','৮ম','৯ম','১০ম','ডিগ্রি'];
@@ -1237,7 +1282,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
  }
  function sumHTML(f,isOpen){
   const fam=fams()[f],SR=serials(),h=fam.members[0]||{},n=fam.members.length,wc=wcount(famWarns(f));
-  return `<button type="button" class="fsum" data-act="tog" data-f="${f}"><span class="hb">${esc(bn(fam.hold)||'—')}</span><span class="fm"><b>${esc(bn(h.name)||'নতুন পরিবার')}</b><small>${bn(n)} জন · ক্রমিক ${bn(SR[f])}${n>1?'–'+bn(SR[f]+n-1):''}</small></span>${wc?`<span class="wb">⚠ ${bn(wc)}</span>`:''}<span class="chev">${isOpen?'▴':'▾'}</span></button>`;
+  return `<button type="button" class="fsum" data-act="tog" data-f="${f}"><span class="hb">${esc(bn(fam.hold)||'—')}</span><span class="fm"><b>${esc(bn(h.name)||'New Family')}</b><small>${bn(n)} জন · ক্রমিক ${bn(SR[f])}${n>1?'–'+bn(SR[f]+n-1):''}</small></span>${wc?`<span class="wb">⚠ ${bn(wc)}</span>`:''}</button>`;
  }
  function il(f,m,k,label,ph,mode,list){
   const v=S.families[f].members[m][k];
@@ -1252,7 +1297,8 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
  function memHTML(f,m,n,W){
   const mem=fams()[f].members[m],head=m===0;
   const auto=autoFather(f,m);void auto;
-  return `<div class="mem ${head?'':'sub'}"><div class="mh"><span class="badge">ক্রমিক ${bn(n)}</span>${head?'<span class="badge" style="background:var(--brand);color:#fff">পরিবার প্রধান</span>':''}<span style="flex:1"></span>${head?'':`<button class="x" data-act="delm" data-f="${f}" data-m="${m}" aria-label="সদস্য মুছুন">✕</button>`}</div>
+  const gone=PDEL.has(mem);
+  return `<div class="mem ${head?'':'sub'} ${gone?'pend':''}"><div class="mh"><span class="badge">ক্রমিক ${bn(n)}</span><b class="mnm" data-nm="${m}">${esc(mem.name||'নতুন সদস্য')}${head?' (প্রধান)':''}</b>${head?(S.families[f].members.length>1?`<button class="x" data-act="delh" data-f="${f}" data-m="${m}" aria-label="পরিবার প্রধানকে বাদ দিন" title="পরিবার প্রধান বাদ (মৃত/স্থানান্তর)">✕</button>`:''):`<button class="x" data-act="delm" data-f="${f}" data-m="${m}" aria-label="সদস্য মুছুন">✕</button>`}</div>${gone?`<p class="pmsg">বাদ দেওয়ার জন্য চিহ্নিত — সেভ করার আগে মুছবে না।</p><button type="button" class="btn full pmsg" data-act="undo" data-f="${f}" data-m="${m}">↩ Restore</button>`:''}
   <div class="wchips" data-f="${f}" data-m="${m}">${chips(W.m[m])}</div>
   ${il(f,m,'name',head?'পরিবার প্রধানের নাম':'সদস্যের নাম')}
   <div class="fw">${il(f,m,'father','পিতা/স্বামীর নাম','চাপ দিয়ে নাম বেছে নিন বা নিজে লিখুন')}<div class="panel"></div></div>
@@ -1265,7 +1311,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
    <div class="g2"><div>${il(f,m,'cls','শ্রেণী','','','dlCls')}</div><div>${il(f,m,'edu','শিক্ষাগত যোগ্যতা','','','dlEdu')}</div></div>
    ${seg(f,m,'read','চিঠি লিখতে ও পড়তে পারে কি?',['হ্যাঁ','না'])}
    ${il(f,m,'note','মন্তব্য')}
-   ${head?'':`<button type="button" class="btn cp" data-act="cpy" data-f="${f}" data-m="${m}">⧉ আগের সদস্যের মতো খালি ঘর ভরুন (পিতা/স্বামী, প্রতিষ্ঠান, শ্রেণী)</button>`}
+   ${head?'':`<button type="button" class="btn cp" data-act="cpy" data-f="${f}" data-m="${m}">⧉ Copy Previous Member</button>`}
   </div></details></div>`;
  }
  function lists(){
@@ -1277,12 +1323,13 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
   const SR=serials();
   rt().innerHTML=fams().map((fam,f)=>{
    const isOpen=fam===OPEN;
-   if(!isOpen)return `<section class="fam c" data-fi="${f}">${sumHTML(f,false)}</section>`;
+   const t=tel(fam.phone),call=t?`<a class="callb" href="tel:${t}" aria-label="ফোন করুন">📞</a>`:`<button type="button" class="callb no" data-act="nophone" data-f="${f}" aria-label="ফোন নম্বর যোগ করুন">📞</button>`;
+   if(!isOpen)return `<section class="fam c ${PFAM.has(fam)?'pendf':''}" data-fi="${f}">${sumHTML(f,false)}${call}</section>`;
    const W=famWarns(f);let n=SR[f];
    const ms=fam.members.map((mm,m)=>memHTML(f,m,n++,W)).join('');
-   return `<section class="fam o" data-fi="${f}">${sumHTML(f,true)}<div class="fbody"><div class="fh"><b style="flex:1">পরিবার ${bn(f+1)}</b><button class="x" data-act="delf" data-f="${f}" aria-label="পরিবার মুছুন">🗑</button></div><div class="wchips" data-f="${f}" data-fw="1">${chips(W.f)}</div><div class="g2 fr"><div><label class="hl">🏠 হোল্ডিং/পরিবার নং</label><input type="text" class="hold" data-f="${f}" data-k="hold" value="${esc(fam.hold)}" inputmode="numeric"></div><div><label>ক্রমিক নং (প্রথম সদস্যের)</label><input type="text" data-f="${f}" data-k="start" value="${esc(fam.start||'')}" placeholder="${bn(SR[f])}" inputmode="numeric"></div></div><div style="height:10px"></div>${ms}<button class="btn full" data-act="addm" data-f="${f}">+ এই পরিবারের আরেক সদস্য যোগ করুন</button><button class="btn fill full nextf" data-act="nextf" data-f="${f}">✓ এই পরিবার শেষ — নতুন পরিবার (হোল্ডিং ${esc(nextHold()||'—')})</button></div></section>`;
+   return `<section class="fam o ${PFAM.has(fam)?'pendf':''}" data-fi="${f}">${sumHTML(f,true)}${call}<div class="fbody"><div class="fh"><b style="flex:1">পরিবার ${bn(f+1)}</b><button class="x" data-act="delf" data-f="${f}" aria-label="হোল্ডিং মুছুন">🗑 Delete Holding</button></div><div class="wchips" data-f="${f}" data-fw="1">${chips(W.f)}</div><div class="g2 fr"><div><label class="hl">🏠 হোল্ডিং/পরিবার নং</label><input type="text" class="hold" data-f="${f}" data-k="hold" value="${esc(fam.hold)}" inputmode="numeric"></div><div><label>ক্রমিক নং (প্রথম সদস্যের)</label><input type="text" data-f="${f}" data-k="start" value="${esc(fam.start||'')}" placeholder="${bn(SR[f])}" inputmode="numeric"></div></div><label>📞 পরিবারের ফোন নম্বর (রেজিস্টারে ছাপা হবে না)</label><input type="tel" data-f="${f}" data-k="phone" value="${esc(fam.phone||'')}" placeholder="01XXXXXXXXX" autocomplete="off">${PFAM.has(fam)?`<p class="pmsg">পুরো পরিবার বাদ দেওয়ার জন্য চিহ্নিত।</p><button type="button" class="btn full" data-act="undof" data-f="${f}">↩ Restore</button>`:''}<div style="height:10px"></div>${ms}<button class="btn full" data-act="addm" data-f="${f}">+ Add Member</button><button type="button" class="btn fill full" data-act="savef" data-f="${f}">✓ OK — Save</button></div></section>`;
   }).join('');
-  lists();
+  lists();bar();tb.textContent=`♻ Recycle Bin (${bn((S.trash||[]).length)})`;
  }
  function stats(){
   let fc=0,mc=0,pu=0,mo=0,wf=0;
@@ -1292,8 +1339,74 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
    named.forEach(m=>{mc++;const g=gOf(m);if(g==='পুরুষ')pu++;if(g==='মহিলা')mo++});
    if(wcount(famWarns(f))>0)wf++;
   });
-  $('stats').innerHTML=`<div class="st"><b>${bn(fc)}</b><span>পরিবার</span></div><div class="st"><b>${bn(mc)}</b><span>সদস্য</span></div><div class="st"><b>${bn(pu)}</b><span>পুরুষ</span></div><div class="st"><b>${bn(mo)}</b><span>মহিলা</span></div><button type="button" class="st w ${ONLYW?'on':''}" id="stW"><b>${bn(wf)}</b><span>⚠ যাচাই${ONLYW?' (চালু)':''}</span></button><button type="button" class="st add" id="stAdd" aria-label="নতুন পরিবার যোগ করুন"><b>＋</b><span>নতুন পরিবার</span></button><span class="sv" id="sv" title="সংরক্ষিত">✓</span>`;
+  $('stats').innerHTML=`<div class="st"><b>${bn(fc)}</b><span>পরিবার</span></div><div class="st"><b>${bn(mc)}</b><span>সদস্য</span></div><div class="st"><b>${bn(pu)}</b><span>পুরুষ</span></div><div class="st"><b>${bn(mo)}</b><span>মহিলা</span></div><button type="button" class="st w ${ONLYW?'on':''}" id="stW"><b>${bn(wf)}</b><span>⚠ যাচাই${ONLYW?' (চালু)':''}</span></button><button type="button" class="st add" id="stAdd" aria-label="নতুন পরিবার যোগ করুন"><b>＋</b><span>New Family</span></button><span class="sv" id="sv" title="সংরক্ষিত">✓</span>`;
  }
+ const sb=document.createElement('div');sb.id='savebar';sb.className='noprint';
+ sb.innerHTML='<span></span><button type="button" class="btn fill" data-sv="1">Save</button><button type="button" class="btn" data-sv="0">Cancel</button>';
+ function bar(){
+  const all=fams();PFAM.forEach(x=>{if(!all.includes(x))PFAM.delete(x)});PDEL.forEach(x=>{if(!all.some(f=>f.members.includes(x)))PDEL.delete(x)});
+  const p=[];if(PDEL.size)p.push(bn(PDEL.size)+' জন সদস্য');if(PFAM.size)p.push(bn(PFAM.size)+'টি পরিবার');
+  sb.style.display=p.length?'flex':'none';sb.querySelector('span').textContent=p.join(' ও ')+' বাদ যাবে — সেভ করলে তবেই';
+ }
+ function note(t){let e=$('sv');if(e)e.textContent='✓';const d=document.createElement('div');d.className='yr-toast on';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+ function ask2(what,done){
+  const o=document.createElement('div');o.id='ask2';
+  const box=h=>{o.innerHTML='<div class="a2"><b>'+h[0]+'</b><p>'+esc(what)+'</p>'+h[1]+'<div class="a2r"><button type="button" class="btn" data-no="1">Cancel</button><button type="button" class="btn fill" data-yes="1">'+h[2]+'</button></div></div>'};
+  let step=1;box(['আপনি কি সত্যিই এই তথ্য মুছতে চান?','','OK']);
+  document.body.appendChild(o);
+  o.addEventListener('click',e=>{
+   if(e.target.closest('[data-no]')){o.remove();return}
+   const y=e.target.closest('[data-yes]');if(!y||y.disabled)return;
+   if(step===1){step=2;box(['নিশ্চিত করতে নিচের ঘরে ok অথবা yes লিখুন','<input type="text" id="a2i" autocomplete="off" autocapitalize="off">','Delete']);const i=o.querySelector('#a2i'),g=o.querySelector('[data-yes]');g.disabled=true;i.oninput=()=>{g.disabled=!['ok','yes'].includes(i.value.trim().toLowerCase())};i.focus();return}
+   o.remove();done();
+  });
+ }
+ function commit(msg){
+  if(PDEL.size||PFAM.size){
+   const bin=S.trash||(S.trash=[]),copy=x=>JSON.parse(JSON.stringify(x));
+   S.families.forEach((f,i)=>{
+    if(!f._fid)f._fid=Math.random().toString(36).slice(2,12);
+    const info={t:Date.now(),fid:f._fid,hold:f.hold||'',head:(f.members[0]||{}).name||''};
+    if(PFAM.has(f)||f.members.every(m=>PDEL.has(m)))bin.unshift(Object.assign(info,{type:'f',idx:i,data:copy(f)}));
+    else f.members.forEach((m,j)=>{if(PDEL.has(m))bin.unshift(Object.assign({},info,{type:'m',idx:j,data:copy(m)}))});
+   });
+   if(bin.length>500)bin.length=500;
+   S.families=S.families.filter(f=>{
+    if(PFAM.has(f))return false;
+    const h=f.members[0],left=f.members.filter(m=>!PDEL.has(m));
+    if(left.length!==f.members.length){f.members=left;if(left.length&&left[0]!==h){left[0].rel='প্রধান';left.forEach(x=>x.fauto=false)}}
+    return left.length>0;
+   });
+   if(!S.families.length)S.families.push({hold:'',members:[newM('প্রধান')]});
+   PDEL.clear();PFAM.clear();
+  }
+  save();render();note(msg||'✅ সংরক্ষিত হয়েছে');
+ }
+ sb.addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(!b)return;if(b.dataset.sv==='1')commit();else{PDEL.clear();PFAM.clear();render()}});
+ const tb=document.createElement('button');tb.type='button';tb.className='btn full';tb.id='trashB';
+ const tv=document.createElement('div');tv.id='trashV';tv.className='noprint';
+ $('impB')?$('impB').insertAdjacentElement('afterend',tb):$('stats').insertAdjacentElement('afterend',tb);
+ document.body.appendChild(tv);
+ function drawTrash(){
+  const bin=S.trash||[];
+  tv.innerHTML='<div class="th"><b>♻ Recycle Bin</b><button type="button" class="btn" data-tx="1">✕ Close</button></div>'+(bin.length?bin.map((x,i)=>`<div class="ti"><b>${esc(x.data.name||x.head||'নামহীন')}</b> <span>${x.type==='f'?'পুরো পরিবার ('+bn(x.data.members.length)+' জন)':'সদস্য · প্রধান: '+esc(x.head||'—')}</span><small>হোল্ডিং ${esc(bn(x.hold)||'—')} · ${new Date(x.t).toLocaleString('bn-BD')}</small><button type="button" class="btn fill full" data-rs="${i}">↩ Restore</button></div>`).join(''):'<p style="padding:14px">এখানে কিছু নেই।</p>');
+ }
+ function restore(i){
+  const bin=S.trash||[],x=bin[i];if(!x)return;
+  if(!confirm((x.data.name||x.head||'নামহীন')+' — ফিরিয়ে আনবেন?'))return;
+  const d=JSON.parse(JSON.stringify(x.data));
+  S.families=S.families.filter(f=>f.hold||f.members.some(m=>m.name));
+  let fam=S.families.find(f=>f._fid===x.fid);
+  if(x.type==='f'){if(!fam)S.families.splice(Math.min(x.idx,S.families.length),0,d)}
+  else if(!fam)S.families.push({_fid:x.fid,hold:x.hold,members:[d]});
+  else{
+   if(x.idx===0){if(fam.members[0])fam.members[0].rel='';d.rel='প্রধান'}
+   fam.members.splice(Math.min(x.idx,fam.members.length),0,d);
+  }
+  bin.splice(i,1);save();render();drawTrash();note('✅ ফিরিয়ে আনা হয়েছে');
+ }
+ tb.onclick=()=>{drawTrash();tv.style.display='block'};
+ tv.addEventListener('click',e=>{if(e.target.closest('[data-tx]'))tv.style.display='none';const b=e.target.closest('[data-rs]');if(b)restore(+b.dataset.rs)});
  const baseFilter=applyFilter;
  function filt(){
   baseFilter();
@@ -1328,6 +1441,9 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
  const sv=t=>{const e=$('sv');if(e)e.textContent=t};
  rt().addEventListener('input',e=>{
   const t=e.target;if(!t.dataset||t.dataset.f===undefined)return;
+  const sec=t.closest('.fam');
+  if(t.dataset.k==='name'){const h=sec.querySelector(`[data-nm="${t.dataset.m}"]`);if(h)h.textContent=(t.value||'নতুন সদস্য')+(t.dataset.m==='0'?' (প্রধান)':'')}
+  if(t.dataset.k==='phone'){const c=sec.querySelector('.callb'),v=tel(t.value);if(c){const n=document.createElement(v?'a':'button');n.className='callb'+(v?'':' no');n.textContent='📞';if(v)n.href='tel:'+v;else{n.type='button';n.dataset.act='nophone';n.dataset.f=t.dataset.f}c.replaceWith(n)}}
   sv('…');clearTimeout(tmr);
   tmr=setTimeout(()=>{refresh(+t.dataset.f);stats();clearTimeout(tmr2);tmr2=setTimeout(()=>sv('✓'),250)},300);
  });
@@ -1343,6 +1459,12 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
    const fam=fams()[f];OPEN=OPEN===fam?null:fam;render();
    if(OPEN){const sec=rt().querySelector(`.fam[data-fi="${f}"]`);if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'})}
   }else if(a==='nextf'){addFamily()}
+  else if(a==='delm'||a==='delh'){const m=fams()[f].members[+b.dataset.m];ask2((a==='delh'?'পরিবার প্রধান: ':'সদস্য: ')+(m.name||'নামহীন'),()=>{PDEL.add(m);commit('তথ্য মুছে ফেলা হয়েছে')})}
+  else if(a==='undo'){PDEL.delete(fams()[f].members[+b.dataset.m]);render()}
+  else if(a==='delf'){const x=fams()[f];ask2('সম্পূর্ণ হোল্ডিং '+(bn(x.hold)||'—')+' ('+bn(x.members.length)+' জন)',()=>{PFAM.add(x);commit('হোল্ডিং মুছে ফেলা হয়েছে')})}
+  else if(a==='undof'){PFAM.delete(fams()[f]);render()}
+  else if(a==='savef'){OPEN=null;commit('✅ তথ্য সংরক্ষিত হয়েছে');const h=rt().querySelector(`.fam[data-fi="${f}"]`);if(h)h.scrollIntoView({block:'center'})}
+  else if(a==='nophone'){OPEN=fams()[f];render();const i=rt().querySelector(`[data-f="${f}"][data-k="phone"]`);if(i){i.scrollIntoView({block:'center'});i.focus({preventScroll:true})}}
   else if(a==='cpy'){
    const m=+b.dataset.m,ms=fams()[f].members,cur=ms[m],pv=ms[m-1];if(!pv)return;
    ['father','inst','cls','able'].forEach(k=>{if(!String(cur[k]||'').trim()&&String(pv[k]||'').trim())cur[k]=pv[k]});
@@ -1362,10 +1484,10 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
  const dz=document.createElement('details');dz.id='danger';
  dz.innerHTML='<summary>⚙ আরও বিকল্প (সাবধানে ব্যবহার করুন)</summary><div class="dz"><p class="hint" style="margin:0">এখানে থেকে সব তথ্য মুছে ফেলা যায়। মুছলে আগের অবস্থা একবার ফিরিয়ে আনা যাবে।</p><div id="dzrow"></div></div>';
  $('entry').appendChild(dz);
- const rb=$('reset');rb.textContent='🗑 সব তথ্য মুছুন…';dz.querySelector('#dzrow').appendChild(rb);
+ const rb=$('reset');rb.textContent='🗑 Delete All Data';dz.querySelector('#dzrow').appendChild(rb);
  const rs=document.createElement('button');rs.type='button';rs.className='btn';rs.id='restoreB';rs.style.display='none';dz.querySelector('#dzrow').appendChild(rs);
  const wp=document.createElement('div');wp.id='wipe';
- wp.innerHTML='<div class="wc"><div class="wt">⚠ সব তথ্য মুছে ফেলবেন?</div><p id="wnum"></p><p>নিশ্চিত হলে নিচের ঘরে <b>মুছুন</b> লিখুন (English-এ <b>delete</b> লিখলেও চলবে)।</p><input type="text" id="wi" autocomplete="off" autocapitalize="off"><div class="wr"><button type="button" class="btn fill" id="wcancel">না, ফিরে যাই</button><button type="button" class="btn" id="wgo" disabled>সব মুছুন</button></div></div>';
+ wp.innerHTML='<div class="wc"><div class="wt">⚠ সব তথ্য মুছে ফেলবেন?</div><p id="wnum"></p><p>নিশ্চিত হলে নিচের ঘরে <b>মুছুন</b> লিখুন (English-এ <b>delete</b> লিখলেও চলবে)।</p><input type="text" id="wi" autocomplete="off" autocapitalize="off"><div class="wr"><button type="button" class="btn fill" id="wcancel">Cancel</button><button type="button" class="btn" id="wgo" disabled>Delete All</button></div></div>';
  document.body.appendChild(wp);
  const clean=v=>String(v||'').replace(/[\u200b-\u200d\ufeff\s]/g,'').toLowerCase();
  function bkInfo(){try{const b=JSON.parse(localStorage.getItem(BK)||'null');if(b&&b.S&&b.S.families)return b}catch(e){}return null}
@@ -1373,7 +1495,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
   const b=bkInfo();
   if(!b){rs.style.display='none';return}
   const n=b.S.families.length,d=new Date(b.t||Date.now());
-  rs.textContent='↩ মোছার আগের অবস্থা ফিরিয়ে আনুন ('+bn(n)+'টি পরিবার, '+bn(d.getDate()+'/'+(d.getMonth()+1)+' '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'))+')';
+  rs.textContent='↩ Undo Delete All ('+bn(n)+'টি পরিবার, '+bn(d.getDate()+'/'+(d.getMonth()+1)+' '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'))+')';
   rs.style.display='block';
  }
  rb.onclick=()=>{
@@ -1565,7 +1687,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
   const c=$('gov');if(!c)return;
   const L=pop();
   c.innerHTML=`<div class="gsw noprint">${Object.keys(PG).map(k=>`<button type="button" data-gp="${k}" class="${GA===k?'on':''}">${PG[k][0]}</button>`).join('')}</div>
-  <div class="gact noprint"><button type="button" class="btn fill" data-gx="print">🖨 প্রিন্ট / PDF</button><button type="button" class="btn" data-gx="word">⬇ Word</button></div>
+  <div class="gact noprint"><button type="button" class="btn fill" data-gx="print">🖨 Print / PDF</button><button type="button" class="btn" data-gx="word">⬇ Word</button></div>
   <div class="gp" id="gp_${GA}">${PG[GA][1](L)}</div>`;
  }
  function setMode(m){
@@ -1645,7 +1767,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
 (function(){
  const HEAD=['হোল্ডিং নং','ক্রমিক','নাম','সম্পর্ক','পিতা/স্বামীর নাম','লিঙ্গ','জন্ম তারিখ','বয়স','পেশা','বার্ষিক আয়','স্কুলে যেতে সক্ষম','প্রতিষ্ঠানের নাম','শ্রেণী','শিক্ষাগত যোগ্যতা','লিখতে-পড়তে পারে','মন্তব্য'];
  const SAMPLE=[['০০১','১','উদাহরণ: মোঃ করিম','প্রধান','পি: মৃঃ রহিম','পুরুষ','','৪২','জেলে','','না','','','৫ম','হ্যাঁ',''],['','২','উদাহরণ: মোছাঃ রহিমা','স্ত্রী','স্বা: মোঃ করিম','মহিলা','','৩৮','গৃহিণী','','না','','','৫ম','হ্যাঁ',''],['','৩','উদাহরণ: সুমি','মেয়ে','পি: মোঃ করিম','মহিলা','','৯','','','হ্যাঁ','পঃ চরলাঠিমারা সঃ প্রাঃ বিঃ','৩য়','','','']];
- const PROMPT='আমি খাতার/রেজিস্টারের ছবি দিচ্ছি। প্রতিটি সদস্যের জন্য একটি করে সারি দিয়ে একটি টেবিল (CSV ফাইল, UTF-8) বানিয়ে দাও। কলাম এই ক্রমে থাকবে:\n'+HEAD.join(' | ')+'\n\nনিয়ম:\n১. হোল্ডিং নং শুধু পরিবারের প্রথম (প্রধান) সদস্যের সারিতে লিখবে, বাকি সদস্যদের ঘর ফাঁকা রাখবে।\n২. লিঙ্গ কলামে শুধু "পুরুষ" বা "মহিলা"; স্কুলে যেতে সক্ষম ও লিখতে-পড়তে পারে কলামে শুধু "হ্যাঁ" বা "না" (টিক ✓ থাকলে সেই ঘরের উত্তর)।\n৩. "ঐ" লেখা থাকলে আগের জনের পিতা/স্বামীর নাম পূর্ণ করে লিখবে। পিতা/স্বামীর নামের আগে "পি:" বা "স্বা:" দেবে।\n৪. সংখ্যা বাংলায় লিখবে। কোনো লেখা পড়া না গেলে অনুমান না করে ঘর ফাঁকা রাখবে, আর অস্পষ্ট নামের শেষে ? দেবে।\n৫. খাতায় যা আছে তাই লিখবে, নিজে থেকে কিছু যোগ করবে না।';
+ const PROMPT="তোমার একমাত্র কাজ: সঙ্গে দেওয়া রেজিস্টার খাতার ছবি পড়ে একটি CSV ফাইল বানানো, যা আমি আমার অ্যাপে আমদানি করব। ছবির বর্ণনা, ব্যাখ্যা বা প্রশ্ন নয়; সরাসরি CSV।\n\n## ছবি পড়ার নিয়ম\n- ছবি কাত বা উল্টো থাকলে ঘুরিয়ে পড়বে। একাধিক ছবি হলে ক্রমিক নং ধরে পরপর সাজাবে।\n- এটি \"প্রাথমিক শিশু জরিপ রেজিস্টার\"। বাঁ থেকে ডানে ১৮টি কলাম: ১ হোল্ডিং নং | ২ ক্রমিক | ৩ নাম | ৪ পিতা/স্বামী | ৫ পুরুষ ✓ | ৬ মহিলা ✓ | ৭ জন্ম তারিখ | ৮ বয়স | ৯ পেশা | ১০ বার্ষিক আয় | ১১ সক্ষম হ্যাঁ | ১২ সক্ষম না | ১৩ প্রতিষ্ঠান | ১৪ শ্রেণী | ১৫ শিক্ষাগত যোগ্যতা | ১৬ পড়তে পারে হ্যাঁ | ১৭ পড়তে পারে না | ১৮ মন্তব্য\n- হোল্ডিং নং লেখা সারি থেকে নতুন পরিবার শুরু; সেই সারিই পরিবার প্রধান।\n\n## আউটপুট\n- ফাইল বানাতে পারলে jorip.csv নামে ডাউনলোডযোগ্য ফাইল দেবে (UTF-8)। না পারলে শুধু একটি ```csv কোড-বক্স।\n- Markdown টেবিল বা Excel সূত্র দেবে না। কমা দিয়ে আলাদা, প্রতিটি ঘর \"ডবল কোটেশনে\", প্রতিটি সারিতে ঠিক ১৬টি ঘর।\n- প্রথম সারি হুবহু:\n\"হোল্ডিং নং\",\"ক্রমিক\",\"নাম\",\"সম্পর্ক\",\"পিতা/স্বামীর নাম\",\"লিঙ্গ\",\"জন্ম তারিখ\",\"বয়স\",\"পেশা\",\"বার্ষিক আয়\",\"স্কুলে যেতে সক্ষম\",\"প্রতিষ্ঠানের নাম\",\"শ্রেণী\",\"শিক্ষাগত যোগ্যতা\",\"লিখতে-পড়তে পারে\",\"মন্তব্য\"\n\n## প্রতিটি ঘরের নিয়ম\n- এক সদস্য = এক সারি। কোনো সারি বাদ দেবে না, নিজে বানাবে না। কেটে দেওয়া সারি বাদ।\n- হোল্ডিং নং: শুধু প্রধানের সারিতে (যেমন ০০১), বাকিদের ফাঁকা।\n- সম্পর্ক: প্রধানের সারিতে \"প্রধান\", বাকিদের ফাঁকা।\n- পিতা/স্বামী: \"পি: নাম\" বা \"স্বা: নাম\"। \"ঐ\" বা ডিটো চিহ্ন থাকলে উপরের নাম পুরো লিখবে।\n- লিঙ্গ: টিক দেখে \"পুরুষ\" বা \"মহিলা\"; টিক না থাকলে ফাঁকা।\n- সক্ষম ও পড়তে পারে: টিক দেখে \"হ্যাঁ\" বা \"না\"; না থাকলে ফাঁকা।\n- সংখ্যা বাংলা অঙ্কে। বয়স যা লেখা তাই, নিজে হিসাব করবে না।\n- পড়া না গেলে অনুমান করবে না: নাম হলে কাছাকাছি পাঠ লিখে শেষে ? দেবে, অন্য ঘর ফাঁকা।\n\n## শেষে\nফাইল বা কোড-বক্সের বাইরে শুধু ২-৩ লাইন: কয়টি পরিবার, কয়জন সদস্য, কোন ক্রমিক অস্পষ্ট। লেখা বেশি লম্বা হলে পূর্ণ সারিতে থেমে বলবে \"চালিয়ে যাও লিখুন\"; পরের অংশে আবার হেডার দেবে, আগের সারি নয়।";
  const FIELDS=[['','— বাদ দিন'],['hold','হোল্ডিং নং'],['name','নাম'],['rel','সম্পর্ক'],['father','পিতা/স্বামীর নাম'],['gender','লিঙ্গ'],['male','✓ পুরুষ'],['female','✓ মহিলা'],['dob','জন্ম তারিখ'],['age','বয়স'],['job','পেশা'],['income','বার্ষিক আয়'],['able','স্কুলে যেতে সক্ষম'],['ableY','✓ সক্ষম: হ্যাঁ'],['ableN','✓ সক্ষম: না'],['inst','প্রতিষ্ঠানের নাম'],['cls','শ্রেণী'],['edu','শিক্ষাগত যোগ্যতা'],['read','লিখতে-পড়তে পারে'],['readY','✓ পারে: হ্যাঁ'],['readN','✓ পারে: না'],['note','মন্তব্য']];
  const FL=Object.fromEntries(FIELDS);
  let RAW=null,MAP=[],HASH=false,FAMS=null,BKEY='jorip-register-v1-importbk';
@@ -1653,7 +1775,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
  const key=s=>nz(s).toLowerCase().replace(/[\s?\/()\[\]:.\-_|।,]/g,'');
  /* ---------- পার্স ---------- */
  function parseText(t){
-  t=String(t||'').replace(/^\ufeff/,'');
+  t=String(t||'').replace(/^\ufeff/,'').replace(/^[ \t]*```[a-zA-Z]*[ \t]*$/gm,'');
   const first=t.split(/\r?\n/).find(l=>l.trim())||'';
   const cnt=c=>(first.match(new RegExp(c==='\t'?'\t':'\\'+c,'g'))||[]).length;
   const d=cnt('\t')>=1&&cnt('\t')>=cnt(',')?'\t':(cnt(';')>cnt(',')?';':(cnt('|')>cnt(',')?'|':','));
@@ -1667,6 +1789,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
    else cell+=c;
   }
   if(cell!==''||row.length){row.push(cell);rows.push(row)}
+   for(let q=rows.length-1;q>=0;q--){const r=rows[q];if(r.some(c=>/-{2,}/.test(c))&&r.every(c=>/^[\s:\-–—]*$/.test(c)))rows.splice(q,1)}
   return rows;
  }
  /* ---------- কলাম চেনা ---------- */
@@ -1716,7 +1839,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
  function build(){
   const rows=RAW,start=HASH?rows.findIndex(r=>r.some(c=>nz(c)))+1:0;
   const col={};MAP.forEach((f,i)=>{if(f&&col[f]===undefined)col[f]=i});
-  const hasHold=col.hold!==undefined;
+  const hasHold=col.hold!==undefined;const iy=parseInt(en((document.getElementById('impYr')||{}).value||'')),cy=window.__regYear||0,IYD=(iy>1900&&cy&&iy!==cy)?cy-iy:0;let shifted=0;
   const fams=[],warn=[];let cur=null,brk=false,skipped=0,noName=0,noG=0,noAge=0;
   for(let r=start;r<rows.length;r++){
    const row=rows[r],g=f=>col[f]===undefined?'':nz(row[col[f]]);
@@ -1740,7 +1863,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
    if(!gen&&col.male!==undefined&&tick(row[col.male]))gen='পুরুষ';
    if(!gen&&col.female!==undefined&&tick(row[col.female]))gen='মহিলা';
    m.gender=gen;if(!gen)noG++;
-   m.dob=bn(g('dob'));m.age=bn(g('age'));if(!m.age&&!m.dob)noAge++;
+   m.dob=bn(g('dob'));m.age=bn(g('age'));if(IYD){const a0=parseInt(en(m.age));if(!isNaN(a0)){m.age=bn(Math.max(0,a0+IYD));shifted++}}if(!m.age&&!m.dob)noAge++;
    m.job=g('job');m.income=bn(g('income'));
    let ab=yn(g('able'));
    if(!ab&&col.ableY!==undefined&&tick(row[col.ableY]))ab='হ্যাঁ';
@@ -1756,22 +1879,23 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
   if(noName)warn.push(`${bn(noName)}টি সারিতে নাম নেই — বাদ গেছে`);
   if(noG)warn.push(`${bn(noG)} জনের লিঙ্গ নেই`);
   if(noAge)warn.push(`${bn(noAge)} জনের বয়স/জন্ম তারিখ নেই`);
-  if(skipped)warn.push(`${bn(skipped)}টি "উদাহরণ" সারি বাদ দেওয়া হয়েছে`);
+  if(shifted)warn.push(bn(shifted)+' জনের বয়স '+bn(iy)+' সাল থেকে '+bn(cy)+' সালের হিসাবে বদলানো হয়েছে');
+   if(skipped)warn.push(`${bn(skipped)}টি "উদাহরণ" সারি বাদ দেওয়া হয়েছে`);
   if(!hasHold)warn.push('হোল্ডিং নং কলাম পাওয়া যায়নি — "প্রধান" সম্পর্ক বা ফাঁকা সারি দেখে পরিবার আলাদা করা হয়েছে');
   FAMS={fams,warn};
  }
  /* ---------- UI ---------- */
  const modal=document.createElement('div');modal.id='imp';
- modal.innerHTML=`<div class="impc"><div class="imph"><b>📥 তথ্য আনুন</b><button type="button" id="impX" aria-label="বন্ধ">✕</button></div>
- <details open><summary>📷 খাতার ছবি থেকে কীভাবে আনবেন?</summary><ol><li>নিচের <b>"AI-কে দেওয়ার নির্দেশ কপি করুন"</b> চাপুন।</li><li>খাতার ছবিগুলোর সাথে সেই লেখা AI (যেমন Claude)-কে পাঠান। AI একটি টেবিল/CSV ফাইল বানিয়ে দেবে।</li><li>ফাইলটি এখানে বেছে নিন (অথবা টেবিল কপি করে নিচের ঘরে পেস্ট করুন)।</li><li>নিচে যা দেখাবে তা মিলিয়ে নিয়ে <b>"যোগ করুন"</b> চাপুন।</li></ol>
- <div class="ib"><button type="button" class="btn fill" id="impP">📋 AI-কে দেওয়ার নির্দেশ কপি করুন</button><button type="button" class="btn" id="impTpl">⬇ খালি টেমপ্লেট (CSV)</button></div></details>
- <label>ফাইল বেছে নিন (CSV, Excel, JSON ব্যাকআপ)</label><input type="file" id="impF" accept=".csv,.tsv,.txt,.xlsx,.xls,.json,text/csv,application/json">
+ modal.innerHTML=`<div class="impc"><div class="imph"><b>📥 Import Data</b><button type="button" id="impX" aria-label="বন্ধ">✕</button></div>
+ <details open><summary>📷 খাতার ছবি থেকে কীভাবে আনবেন?</summary><ol><li>নিচের <b>"Copy AI Prompt"</b> বাটন চাপুন।</li><li>Claude / ChatGPT / Gemini-র একটি <b>নতুন চ্যাট</b> খুলে খাতার ছবি যোগ করুন (এক সাথে ৩-৫ পাতা ভালো), তারপর কপি করা নির্দেশটি <b>পেস্ট করে পাঠান</b>।</li><li>AI একটি <b>CSV কোড-বক্স</b> (বা ফাইল) দেবে। কোড-বক্সের "Copy" বাটন চাপুন, বা ফাইল নামান।</li><li>এখানে ফিরে ফাইলটি বেছে নিন, অথবা নিচের ঘরে <b>পেস্ট</b> করে <b>"Preview"</b> চাপুন।</li><li>তালিকা মিলিয়ে নিয়ে <b>"Add"</b> চাপুন। উত্তর লম্বা হলে AI-কে "চালিয়ে যাও" লিখুন, পরের অংশ আলাদাভাবে আনুন।</li></ol>
+ <div class="ib"><button type="button" class="btn fill" id="impP">📋 Copy AI Prompt</button><button type="button" class="btn" id="impTpl">⬇ Blank Template (CSV)</button></div></details>
+ <label>খাতাটি কোন সালের? (ঐচ্ছিক)</label><input type="text" id="impYr" inputmode="numeric" maxlength="4" placeholder="যেমন ২০২৩ — ফাঁকা থাকলে বয়স যেমন আছে তেমনই থাকবে"><p class="hint" style="margin:4px 0 8px">পুরনো সালের খাতা হলে সাল লিখুন, বয়স এখনকার রেজিস্টার-সালের হিসাবে বাড়িয়ে নেওয়া হবে।</p><label>ফাইল বেছে নিন (CSV, Excel, JSON ব্যাকআপ)</label><input type="file" id="impF" accept=".csv,.tsv,.txt,.xlsx,.xls,.json,text/csv,application/json">
  <label>অথবা টেবিল এখানে পেস্ট করুন (Excel / Google Sheets / Word থেকে কপি করে)</label><textarea id="impT" placeholder="এখানে পেস্ট করুন"></textarea>
- <div class="ib"><button type="button" class="btn fill" id="impR">দেখুন</button><button type="button" class="btn" id="impU" style="display:none">↩ শেষ আমদানি বাতিল</button></div>
+ <div class="ib"><button type="button" class="btn fill" id="impR">Preview</button><button type="button" class="btn" id="impU" style="display:none">↩ Undo Last Import</button></div>
  <div id="impOut"></div>
- <details><summary>💾 ব্যাকআপ — এক ফোন থেকে অন্য ফোনে নিতে</summary><p class="hint" style="margin:6px 0">সব তথ্য একটি ফাইলে নামিয়ে রাখুন, পরে এই "তথ্য আনুন" থেকেই ফেরত আনা যায়।</p><div class="ib"><button type="button" class="btn" id="impBk">⬇ ব্যাকআপ ফাইল নামান (JSON)</button><button type="button" class="btn" id="impBc">📋 ব্যাকআপ কপি করুন</button></div></details></div>`;
+ <details><summary>💾 ব্যাকআপ — এক ফোন থেকে অন্য ফোনে নিতে</summary><p class="hint" style="margin:6px 0">সব তথ্য একটি ফাইলে নামিয়ে রাখুন, পরে এই "তথ্য আনুন" থেকেই ফেরত আনা যায়।</p><div class="ib"><button type="button" class="btn" id="impBk">⬇ Download Backup (JSON)</button><button type="button" class="btn" id="impBc">📋 Copy Backup</button></div></details></div>`;
  document.body.appendChild(modal);
- const btn=document.createElement('button');btn.type='button';btn.id='impB';btn.className='btn fill full';btn.textContent='📥 ফাইল / খাতার ছবি থেকে তথ্য আনুন';
+ const btn=document.createElement('button');btn.type='button';btn.id='impB';btn.className='btn fill full';btn.textContent='📥 Import Data';
  $('stats').insertAdjacentElement('afterend',btn);
  const out=()=>$('impOut');
  function hasBk(){try{return !!localStorage.getItem(BKEY)}catch(e){return false}}
@@ -1840,7 +1964,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
   const rowsH=F.slice(0,6).map((f,i)=>`<tr><td>${esc(bn(f.hold)||'—')}${d[i]>=0?' <b style="color:#b45309">(আছে)</b>':''}</td><td>${bn(f.members.length)} জন</td><td>${esc(f.members.map(m=>m.name).slice(0,4).join(', '))}${f.members.length>4?'…':''}</td></tr>`).join('');
   h+=`<div class="sc2"><table class="it"><tr><th>হোল্ডিং</th><th>সদস্য</th><th>নাম</th></tr>${rowsH}</table></div>${F.length>6?`<p class="hint">আরও ${bn(F.length-6)}টি পরিবার আছে…</p>`:''}`;
   if(nd)h+=`<label>যেসব হোল্ডিং নং আগে থেকেই আছে সেগুলোর ক্ষেত্রে</label><select id="impD"><option value="skip">বাদ দিন (ডুপ্লিকেট যোগ হবে না) — সুপারিশকৃত</option><option value="replace">নতুন তথ্য দিয়ে আগেরটি বদলে দিন</option><option value="add">তবুও নতুন করে যোগ করুন</option></select>`;
-  h+=`<button type="button" class="btn fill full" id="impGo" style="margin-top:12px">✓ যোগ করুন</button><p class="hint" style="margin-top:6px">যোগ করার আগে বর্তমান তথ্যের একটি কপি রাখা হয়, ভুল হলে "শেষ আমদানি বাতিল" চাপলেই আগের অবস্থা ফিরে আসবে।</p>`;
+  h+=`<button type="button" class="btn fill full" id="impGo" style="margin-top:12px">✓ Add</button><p class="hint" style="margin-top:6px">যোগ করার আগে বর্তমান তথ্যের একটি কপি রাখা হয়, ভুল হলে "শেষ আমদানি বাতিল" চাপলেই আগের অবস্থা ফিরে আসবে।</p>`;
   out().innerHTML=h;wireMap();
   $('impGo').onclick=apply;
  }
@@ -1860,12 +1984,12 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
   FAMS.fams.forEach((f,i)=>{
    const ex=d2[i];
    if(ex>=0&&mode==='skip'){skip++;return}
-   if(ex>=0&&mode==='replace'){S.families[ex]={hold:f.hold,members:f.members};rep++;return}
+   if(ex>=0&&mode==='replace'){S.families[ex]=Object.assign({},S.families[ex],{hold:f.hold,members:f.members});rep++;return}
    S.families.push({hold:f.hold,members:f.members});added++;
   });
   save();render();
   $('impU').style.display='';
-  out().innerHTML=`<div class="okb"><b>✓ হয়ে গেছে।</b> নতুন যোগ: ${bn(added)}টি পরিবার${rep?`, বদলানো: ${bn(rep)}টি`:''}${skip?`, বাদ (ডুপ্লিকেট): ${bn(skip)}টি`:''}।</div><div class="ib"><button type="button" class="btn fill" id="impSee">তথ্য দিন ট্যাবে দেখুন</button></div>`;
+  out().innerHTML=`<div class="okb"><b>✓ হয়ে গেছে।</b> নতুন যোগ: ${bn(added)}টি পরিবার${rep?`, বদলানো: ${bn(rep)}টি`:''}${skip?`, বাদ (ডুপ্লিকেট): ${bn(skip)}টি`:''}।</div><div class="ib"><button type="button" class="btn fill" id="impSee">View in Data Entry</button></div>`;
   $('impSee').onclick=()=>{modal.style.display='none';show(false);const s=document.querySelectorAll('#fams .fam')[Math.min(firstIdx,S.families.length-1)];if(s){const b=s.querySelector('.fsum');if(b&&!s.classList.contains('o'))b.click();else s.scrollIntoView()}};
   RAW=null;FAMS=null;$('impT').value='';$('impF').value='';
  }
@@ -1894,11 +2018,11 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
   const tx=document.createElement('div');tx.style.cssText='white-space:pre-wrap;margin-bottom:14px';tx.textContent=msg;
   const row=document.createElement('div');row.style.cssText='display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap';
   const mk=(t,bg,fg,v)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.style.cssText='font:inherit;padding:9px 16px;border-radius:9px;border:0;cursor:pointer;background:'+bg+';color:'+fg;b.onclick=()=>{ov.remove();res(v)};return b};
-  if(noTxt!==null)row.appendChild(mk(noTxt||'বাতিল','#e5e7eb','#111',false));
+  if(noTxt!==null)row.appendChild(mk(noTxt||'Cancel','#e5e7eb','#111',false));
   row.appendChild(mk(okTxt||'ওকে','#15803d','#fff',true));
   bx.appendChild(tx);bx.appendChild(row);ov.appendChild(bx);document.body.appendChild(ov);
  })};
- window.__say=function(m){return window.__ask(m,'ঠিক আছে',null)};
+ window.__say=function(m){return window.__ask(m,'OK',null)};
  let tt=null;
  function toast(t){
   let d=document.getElementById('holdToast');
@@ -1928,7 +2052,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
   if(others.some(x=>key(x.hold)===k)){
    let c=0,cand;
    do{cand=raw+'/'+(LET[c]||('ক'+(c+1)));c++}while(others.some(x=>key(x.hold)===key(cand)));
-   if(await window.__ask('হোল্ডিং '+bn(raw)+' আগে থেকেই আছে।\n\n"'+bn(cand)+'" নম্বর নিলে এটি একই হোল্ডিংয়ের আলাদা পরিবার হিসেবে বসবে।\n"যেমন আছে থাক" চাপলে নম্বর যেমন লিখেছেন তেমনই থাকবে, শুধু সতর্কতা দেখাবে।','✔ '+bn(cand)+' নিন','যেমন আছে থাক')){
+   if(await window.__ask('হোল্ডিং '+bn(raw)+' আগে থেকেই আছে।\n\n"'+bn(cand)+'" নম্বর নিলে এটি একই হোল্ডিংয়ের আলাদা পরিবার হিসেবে বসবে।\n"Keep As Is" চাপলে নম্বর যেমন লিখেছেন তেমনই থাকবে, শুধু সতর্কতা দেখাবে।','✔ '+bn(cand)+' নিন','Keep As Is')){
     fam.hold=cand;changed=true;note='"'+bn(cand)+'" নম্বর দেওয়া হয়েছে। ';
    }
   }
@@ -2039,7 +2163,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
   let renumber=false;
   if(pv.renum){
    const nh=pv.newHold;
-   renumber=await window.__ask('ক্রম বদলানো হবে।\n\nহোল্ডিং নম্বরও নতুন ক্রম অনুযায়ী বদলে দেব?\n(এই পরিবারের নম্বর '+bn(pv.oldHold)+' → '+bn(nh)+'; মাঝের পরিবারগুলোর নম্বরও সেই অনুযায়ী সরবে)','নম্বরও বদলান','শুধু জায়গা বদলান');
+   renumber=await window.__ask('ক্রম বদলানো হবে।\n\nহোল্ডিং নম্বরও নতুন ক্রম অনুযায়ী বদলে দেব?\n(এই পরিবারের নম্বর '+bn(pv.oldHold)+' → '+bn(nh)+'; মাঝের পরিবারগুলোর নম্বরও সেই অনুযায়ী সরবে)','Change Numbers','Move Only');
   }
   const r=reorder(S.families,d.fam,ref,d.tgt.after,renumber);
   if(!r||!r.moved)return;
@@ -2101,16 +2225,16 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
  document.head.appendChild(st);
 
  const hint=document.getElementById('dragHint')||root;
- const btn=document.createElement('button');btn.type='button';btn.id='selBtn';btn.textContent='☑ একাধিক পরিবার বাছুন';
+ const btn=document.createElement('button');btn.type='button';btn.id='selBtn';btn.textContent='☑ Select Multiple';
  const panel=document.createElement('div');panel.id='selPanel';
  panel.innerHTML='<div style="margin-bottom:8px">পরিবারে ট্যাপ করে বাছুন, অথবা সংখ্যা দিয়ে একসাথে বাছুন:</div>'
-  +'<div>হোল্ডিং <input id="rgA" inputmode="numeric" placeholder="৭৩"> থেকে <input id="rgB" inputmode="numeric" placeholder="৭৯"> পর্যন্ত <button type="button" id="rgGo" class="btn" style="padding:6px 12px">বাছুন</button></div>'
+  +'<div>হোল্ডিং <input id="rgA" inputmode="numeric" placeholder="৭৩"> থেকে <input id="rgB" inputmode="numeric" placeholder="৭৯"> পর্যন্ত <button type="button" id="rgGo" class="btn" style="padding:6px 12px">Select</button></div>'
   +'<div id="selCnt" style="margin:10px 0 6px;font-weight:600">০ টি বাছা হয়েছে</div>'
-  +'<div>নম্বর <input id="selD2" inputmode="numeric" value="১"> <button type="button" class="bUp" id="selUp2" style="padding:8px 14px;border:0;border-radius:8px;font:inherit;cursor:pointer">➕ বাড়ান</button> <button type="button" class="bDn" id="selDn2" style="padding:8px 14px;border:0;border-radius:8px;font:inherit;cursor:pointer">➖ কমান</button></div>';
+  +'<div>নম্বর <input id="selD2" inputmode="numeric" value="১"> <button type="button" class="bUp" id="selUp2" style="padding:8px 14px;border:0;border-radius:8px;font:inherit;cursor:pointer">➕ Increase</button> <button type="button" class="bDn" id="selDn2" style="padding:8px 14px;border:0;border-radius:8px;font:inherit;cursor:pointer">➖ Decrease</button></div>';
  hint.parentNode.insertBefore(btn,hint.nextSibling);
  btn.parentNode.insertBefore(panel,btn.nextSibling);
  const bar=document.createElement('div');bar.id='selBar';
- bar.innerHTML='<b id="selN">০ টি বাছা হয়েছে</b><span>নম্বর</span><input id="selD" inputmode="numeric" value="১"><button type="button" class="bUp" id="selUp">➕ বাড়ান</button><button type="button" class="bDn" id="selDn">➖ কমান</button><button type="button" class="bX" id="selClr">সব বাদ</button><button type="button" class="bX" id="selOff">✕ শেষ</button>';
+ bar.innerHTML='<b id="selN">০ টি বাছা হয়েছে</b><span>নম্বর</span><input id="selD" inputmode="numeric" value="১"><button type="button" class="bUp" id="selUp">➕ Increase</button><button type="button" class="bDn" id="selDn">➖ Decrease</button><button type="button" class="bX" id="selClr">Clear All</button><button type="button" class="bX" id="selOff">✕ Done</button>';
  document.body.appendChild(bar);
  const $$=id=>document.getElementById(id);
 
@@ -2127,7 +2251,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
   if($$('selCnt'))$$('selCnt').textContent=bn(SEL.size)+' টি বাছা হয়েছে';
  }
  function setMode(v){
-  MODE=v;btn.classList.toggle('on',v);btn.textContent=v?'☑ বাছাই চলছে':'☑ একাধিক পরিবার বাছুন';
+  MODE=v;btn.classList.toggle('on',v);btn.textContent=v?'☑ Selecting':'☑ Select Multiple';
   panel.classList.toggle('on',v);bar.classList.toggle('on',v);
   if(!v)SEL.clear();decorate();
  }
@@ -2158,7 +2282,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
 
  async function apply(sign,inId){
   const d=numOf($$(inId).value);
-  if(!SEL.size){window.__say('আগে পরিবার বাছুন (পরিবারে ট্যাপ করুন, অথবা উপরের ঘরে সংখ্যা দিয়ে "বাছুন" চাপুন)');return}
+  if(!SEL.size){window.__say('আগে পরিবার বাছুন (পরিবারে ট্যাপ করুন, অথবা উপরের ঘরে সংখ্যা দিয়ে "Select" চাপুন)');return}
   if(!d){window.__say('কত বাড়াবেন বা কমাবেন সেটা লিখুন');return}
   const delta=sign*d,list=S.families.filter(f=>SEL.has(f));
   const plan=list.map(f=>({f,from:String(f.hold||'').trim(),to:shiftHold(f.hold,delta)}));
@@ -2166,7 +2290,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
   if(!ok.length){window.__say('কোনো পরিবারের নম্বর বদলানো যায়নি (নম্বর নেই বা ০-এর নিচে যাচ্ছে)');return}
   const smp=ok.length>4?[ok[0],ok[1],'…',ok[ok.length-2],ok[ok.length-1]]:ok;
   const txt=smp.map(p=>p==='…'?'…':bn(p.from)+' → '+bn(p.to)).join('\n');
-  if(!(await window.__ask(bn(ok.length)+' টি পরিবারের হোল্ডিং নম্বর '+(sign>0?'বাড়বে':'কমবে')+' ('+bn(d)+'):\n\n'+txt+(skip?'\n\n('+bn(skip)+' টির নম্বর নেই/বদলাবে না, বাদ থাকবে)':''),'✔ বদলান','বাতিল')))return;
+  if(!(await window.__ask(bn(ok.length)+' টি পরিবারের হোল্ডিং নম্বর '+(sign>0?'বাড়বে':'কমবে')+' ('+bn(d)+'):\n\n'+txt+(skip?'\n\n('+bn(skip)+' টির নম্বর নেই/বদলাবে না, বাদ থাকবে)':''),'✔ Change','Cancel')))return;
   ok.forEach(p=>{p.f.hold=p.to});
   SEL.clear();save();render();
   if(window.__toastHold)window.__toastHold(bn(ok.length)+' টি পরিবারের নম্বর বদলানো হয়েছে');
@@ -2189,7 +2313,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
  var dp=null,can=ios&&location.protocol==='https:';
  var b=document.createElement('button');b.id='installBtn';b.type='button';
- b.textContent=ios?'📲 হোম স্ক্রিনে যোগ করুন':'📲 অ্যাপ ইনস্টল করুন';
+ b.textContent=ios?'📲 Add to Home Screen':'📲 Install App';
  var GATE='display:none;width:100%;font:600 16px "Hind Siliguri",sans-serif;padding:11px;margin-top:10px;border:1.5px solid var(--brand);border-radius:10px;background:#fff;color:var(--brand);cursor:pointer';
  var BAR='display:none;font:inherit;padding:2px 8px;border-radius:6px;border:0;cursor:pointer;background:#fff;color:var(--brand);font-weight:600';
  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;can=true});
@@ -2214,7 +2338,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
   import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
   import { getFirestore, collection, collectionGroup, doc, getDoc, getDocs, setDoc, deleteDoc, writeBatch, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, signOut, sendPasswordResetEmail, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
   const firebaseConfig = window.SCHOOL_CONFIG.firebase;   // ← মান বসে index.html-এর উপরের SCHOOL_CONFIG বক্স থেকে
   const app = initializeApp(firebaseConfig);
@@ -2238,7 +2362,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
     'auth/user-not-found': 'এই ইমেইলে কোনো অ্যাকাউন্ট নেই',
     'auth/invalid-email': 'ইমেইলটি ঠিক নয়',
     'auth/missing-password': 'পাসওয়ার্ড লিখুন',
-    'auth/email-already-in-use': 'এই ইমেইলে আগেই অ্যাকাউন্ট আছে — "লগইন" করুন',
+    'auth/email-already-in-use': 'এই ইমেইলে আগেই অ্যাকাউন্ট আছে — "Login" করুন',
     'auth/weak-password': 'পাসওয়ার্ড অন্তত ৬ অক্ষরের দিন',
     'auth/too-many-requests': 'অনেকবার ভুল হয়েছে, কিছুক্ষণ পরে চেষ্টা করুন',
     'auth/network-request-failed': 'ইন্টারনেট সংযোগ নেই',
@@ -2253,7 +2377,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
   const msg = document.createElement('span'), who = document.createElement('span');
   who.style.cssText = 'opacity:.85';
   const mkb = (t) => { const b = document.createElement('button'); b.textContent = t; b.style.cssText = 'font:inherit;padding:2px 8px;border-radius:6px;border:0;cursor:pointer'; return b };
-  const rb = mkb('🔄 আমার তথ্য ক্লাউড থেকে নতুন করে নিন'), lb = mkb('লগআউট');
+  const rb = mkb('🔄 Refresh from Cloud'), lb = mkb('Logout');
   bar.append(msg, who, rb, lb);
   document.body.appendChild(bar);
   const status = (t, bad) => { msg.textContent = t; bar.style.background = bad ? '#b3261e' : '#222'; };
@@ -2283,7 +2407,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
 
 
   /* ---------- পরিবর্তনের লগ: কে, কখন, কী বদলাল ---------- */
-  const LBL = { hold: 'হোল্ডিং নং', start: 'ক্রমিক শুরু', rel: 'সম্পর্ক', name: 'নাম', father: 'পিতা/স্বামীর নাম', gender: 'লিঙ্গ', dob: 'জন্ম তারিখ', age: 'বয়স', job: 'পেশা', income: 'বার্ষিক আয়', able: 'স্কুলে যেতে সক্ষম', inst: 'প্রতিষ্ঠানের নাম', cls: 'শ্রেণী', edu: 'শিক্ষাগত যোগ্যতা', read: 'লিখতে-পড়তে পারে', note: 'মন্তব্য' };
+  const LBL = { phone: 'ফোন নম্বর', hold: 'হোল্ডিং নং', start: 'ক্রমিক শুরু', rel: 'সম্পর্ক', name: 'নাম', father: 'পিতা/স্বামীর নাম', gender: 'লিঙ্গ', dob: 'জন্ম তারিখ', age: 'বয়স', job: 'পেশা', income: 'বার্ষিক আয়', able: 'স্কুলে যেতে সক্ষম', inst: 'প্রতিষ্ঠানের নাম', cls: 'শ্রেণী', edu: 'শিক্ষাগত যোগ্যতা', read: 'লিখতে-পড়তে পারে', note: 'মন্তব্য' };
   const MLB = { school: 'বিদ্যালয়ের নাম', village: 'গ্রাম/পাড়া', ward: 'ওয়ার্ড', union: 'ইউনিয়ন/পৌরসভা', upazila: 'উপজেলা', zila: 'জেলা', division: 'বিভাগ', year: 'সন', date: 'তারিখ' };
   const cut = v => { v = v == null ? '' : String(v); return v.length > 120 ? v.slice(0, 120) + '…' : v; };
   let PREV = null;
@@ -2451,7 +2575,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
     return new Promise(res => {
       const ov = document.createElement('div');
       ov.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:100110;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px';
-      ov.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:400px;width:100%;padding:16px;font:16px/1.5 \'Hind Siliguri\',sans-serif"><div style="margin-bottom:10px">' + title + '</div><input id="atIn" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:10px;border:1.5px solid #94a3b8;border-radius:10px;margin-bottom:12px"><button id="atOk" style="font:inherit;padding:9px 18px;border:0;border-radius:9px;background:#15803d;color:#fff;cursor:pointer;float:right">ঠিক আছে</button><div style="clear:both"></div></div>';
+      ov.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:400px;width:100%;padding:16px;font:16px/1.5 \'Hind Siliguri\',sans-serif"><div style="margin-bottom:10px">' + title + '</div><input id="atIn" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:10px;border:1.5px solid #94a3b8;border-radius:10px;margin-bottom:12px"><button id="atOk" style="font:inherit;padding:9px 18px;border:0;border-radius:9px;background:#15803d;color:#fff;cursor:pointer;float:right">OK</button><div style="clear:both"></div></div>';
       document.body.appendChild(ov);
       const go = () => { const v = ov.querySelector('#atIn').value.trim(); if (!v) return; ov.remove(); res(v); };
       ov.querySelector('#atOk').onclick = go;
@@ -2481,7 +2605,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
       const lrev = +(ls.get(REV) || 0);
       if ((cloud.rev || 0) > lrev) {
         gate.hide();
-        const useCloud = await ask('এই রেজিস্টারে অন্য কেউ নতুন তথ্য দিয়েছেন (ক্লাউডে নতুন কপি আছে)।\n\nকোনটা রাখবেন?', 'ক্লাউডেরটা আনুন', 'এই ফোনেরটা রাখুন');
+        const useCloud = await ask('এই রেজিস্টারে অন্য কেউ নতুন তথ্য দিয়েছেন (ক্লাউডে নতুন কপি আছে)।\n\nকোনটা রাখবেন?', 'Use Cloud Data', 'Keep Phone Data');
         if (useCloud) { await loadCloudAndReload(target, cloud, { visit: { uid: target, name: regName } }); return; }
         sent.clear(); primeExtras(localInfo().n, cloud.count || 0); ls.set(DIRTY, '1');
       } else if (ls.get(DIRTY) === '1') { sent.clear(); primeExtras(localInfo().n, cloud.count || 0); }
@@ -2493,7 +2617,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
       const lrev = +(ls.get(REV) || 0);
       if (cloud && (cloud.rev || 0) > lrev) {            // অন্য ডিভাইসে বা অন্য কারও দ্বারা বদলানো হয়েছে
         gate.hide();
-        const useCloud = await ask('ক্লাউডে আপনার রেজিস্টারের নতুন তথ্য আছে (অন্য ডিভাইস থেকে বা অন্য কোনো শিক্ষক বদলেছেন)।\n\nকোনটা রাখবেন?', 'ক্লাউডেরটা আনুন', 'এই ফোনেরটা রাখুন');
+        const useCloud = await ask('ক্লাউডে আপনার রেজিস্টারের নতুন তথ্য আছে (অন্য ডিভাইস থেকে বা অন্য কোনো শিক্ষক বদলেছেন)।\n\nকোনটা রাখবেন?', 'Use Cloud Data', 'Keep Phone Data');
         if (useCloud) { await loadCloudAndReload(user.uid, cloud); return; }
         sent.clear(); primeExtras(localInfo().n, cloud.count || 0); ls.set(DIRTY, '1');
       } else if (ls.get(DIRTY) === '1' || !cloud) {
@@ -2503,10 +2627,10 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
       const li = localInfo();
       if (li.filled > 0) {
         gate.hide();
-        const mine = await ask('এই ফোনে আগে থেকে ' + B(li.filled) + ' টি পরিবারের তথ্য আছে।\n\nএটা কি আপনার (' + email + ') রেজিস্টারের তথ্য?', '✔ হ্যাঁ, আমার', 'না, আমি নতুন শুরু করব');
+        const mine = await ask('এই ফোনে আগে থেকে ' + B(li.filled) + ' টি পরিবারের তথ্য আছে।\n\nএটা কি আপনার (' + email + ') রেজিস্টারের তথ্য?', '✔ Yes, Mine', 'No, Start New');
         if (mine) {
           if (cloud && (cloud.count || 0) > 0) {
-            const useLocal = await ask('ক্লাউডে আপনার রেজিস্টারে আগে থেকেই ' + B(cloud.filled || cloud.count) + ' টি পরিবার আছে।\n\nকোনটা রাখবেন?', 'এই ফোনেরটা (ক্লাউড বদলে যাবে)', 'ক্লাউডেরটা আনুন');
+            const useLocal = await ask('ক্লাউডে আপনার রেজিস্টারে আগে থেকেই ' + B(cloud.filled || cloud.count) + ' টি পরিবার আছে।\n\nকোনটা রাখবেন?', 'Keep Phone Data', 'Use Cloud Data');
             if (!useLocal) { const old = ls.get(KEY); if (old) ls.set('jorip-backup-unclaimed-' + Date.now(), old); await loadCloudAndReload(user.uid, cloud); return; }
             sent.clear(); primeExtras(li.n, cloud.count || 0);
           }
@@ -2576,11 +2700,11 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
       gate.panel('📧 ইমেইল যাচাই করুন', 'আপনার ইমেইলে (' + (user.email || '') + ') একটা যাচাইয়ের লিংক পাঠানো হয়েছে।\n\nইমেইল খুলে (Spam ফোল্ডারও দেখুন) লিংকে চাপুন, তারপর এখানে ফিরে "যাচাই করেছি" চাপুন।', [
         { t: '✔ যাচাই করেছি, চালিয়ে যান', primary: true, f: async () => { gate.loading('দেখা হচ্ছে…'); try { await user.reload(); await user.getIdToken(true); } catch (e) {} try { await checkAccess(auth.currentUser || user); } catch (e) { gate.form(errText(e)); } } },
         { t: 'লিংক আবার পাঠান', f: async () => { try { await sendEmailVerification(user); window.__say('লিংক আবার পাঠানো হয়েছে'); } catch (e) { window.__say(errText(e)); } } },
-        { t: 'লগআউট', f: doSignOut }]);
+        { t: 'Logout', f: doSignOut }]);
     } else {
       gate.panel('⏳ অনুমোদনের অপেক্ষায়', 'আপনার অ্যাকাউন্ট (' + (user.email || '') + ') খোলা হয়েছে, কিন্তু অ্যাডমিন অনুমোদন না দেওয়া পর্যন্ত রেজিস্টার দেখা বা লেখা যাবে না।\n\nঅ্যাডমিনকে জানান যে আপনি অনুমোদনের অনুরোধ করেছেন, তারপর "আবার দেখুন" চাপুন।', [
         { t: '🔄 আবার দেখুন', primary: true, f: async () => { gate.loading('দেখা হচ্ছে…'); try { await user.getIdToken(true); await checkAccess(user); } catch (e) { gate.form(errText(e)); } } },
-        { t: 'লগআউট', f: doSignOut }]);
+        { t: 'Logout', f: doSignOut }]);
     }
   }
   async function checkAdmin(user) {
@@ -2588,7 +2712,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
     try { isAdmin = (await getDoc(doc(db, 'admins', user.uid))).exists(); } catch (e) {}
     if (isAdmin && !admBtn.parentNode) bar.insertBefore(admBtn, rb);
   }
-  const admBtn = mkb('🛡️ অনুমোদন');
+  const admBtn = mkb('🛡️ Approvals');
 
   onAuthStateChanged(auth, async user => {
     window.__gateReady = true;
@@ -2600,12 +2724,12 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
 
   /* ---------- লগআউট ---------- */
   lb.onclick = async () => {
-    if (!(await ask('লগআউট করলে এই ফোন থেকে আপনার রেজিস্টারের কপি সরে যাবে (ক্লাউডে থাকবে)। লগআউট করবেন?', 'লগআউট', 'বাতিল'))) return;
+    if (!(await ask('লগআউট করলে এই ফোন থেকে আপনার রেজিস্টারের কপি সরে যাবে (ক্লাউডে থাকবে)। লগআউট করবেন?', 'Logout', 'Cancel'))) return;
     clearTimeout(timer);
     while (busy) await sleep(200);
     await sync();
     if (ls.get(DIRTY) === '1') {
-      if (!(await ask('সব পরিবর্তন ক্লাউডে পাঠানো যায়নি (ইন্টারনেট ঠিক আছে?)। এখন লগআউট করলে সেগুলো হারিয়ে যেতে পারে।', 'তবুও লগআউট', 'বাতিল'))) { schedule(); return; }
+      if (!(await ask('সব পরিবর্তন ক্লাউডে পাঠানো যায়নি (ইন্টারনেট ঠিক আছে?)। এখন লগআউট করলে সেগুলো হারিয়ে যেতে পারে।', 'Logout Anyway', 'Cancel'))) { schedule(); return; }
     }
     ls.del(KEY); ls.del(OWN); ls.del(REV); ls.del(DIRTY); ls.del(VISIT); ls.del(SNAME);
     uid = null; ruid = null;
@@ -2614,7 +2738,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
   };
   rb.onclick = async () => {
     if (!uid) return;
-    if (!(await ask((visiting ? ('"' + regName + '" এর') : 'আপনার নিজের') + ' রেজিস্টারের ক্লাউডে জমা থাকা কপিটি এই ফোনে নামানো হবে। এই ফোনের তথ্য সেই কপি দিয়ে বদলে যাবে। অন্য কোনো শিক্ষকের রেজিস্টার এতে বদলাবে না। ক্লাউডে এখনো সেভ হয়নি এমন লেখা হারিয়ে যেতে পারে।', '✔ হ্যাঁ, নতুন করে নিন', 'বাতিল'))) return;
+    if (!(await ask((visiting ? ('"' + regName + '" এর') : 'আপনার নিজের') + ' রেজিস্টারের ক্লাউডে জমা থাকা কপিটি এই ফোনে নামানো হবে। এই ফোনের তথ্য সেই কপি দিয়ে বদলে যাবে। অন্য কোনো শিক্ষকের রেজিস্টার এতে বদলাবে না। ক্লাউডে এখনো সেভ হয়নি এমন লেখা হারিয়ে যেতে পারে।', '✔ হ্যাঁ, নতুন করে নিন', 'Cancel'))) return;
     try { const s = await getDoc(doc(db, 'registers', ruid)); const u = ruid, v = visiting ? { uid: ruid, name: regName } : null; uid = null; ruid = null; await loadCloudAndReload(u, s.exists() ? s.data() : null, v ? { visit: v } : {}); }
     catch (e) { status('⚠ আনা যায়নি: ' + (e.code || e.message), true); }
   };
@@ -2624,7 +2748,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
   const seedCard = document.createElement('div');
   seedCard.style.cssText = 'display:none;margin:0 0 12px;padding:12px;border:1.5px dashed var(--brand);border-radius:12px;background:#f0fdf4';
   seedCard.innerHTML = '<div style="margin-bottom:8px">এই রেজিস্টার এখন খালি। আগের ব্যাকআপ (JSON) ফাইল থাকলে সেখান থেকে তথ্য আনতে পারেন।</div>';
-  const sb = document.createElement('button'); sb.type = 'button'; sb.className = 'btn fill'; sb.textContent = '📥 ব্যাকআপ ফাইল থেকে তথ্য আনুন';
+  const sb = document.createElement('button'); sb.type = 'button'; sb.className = 'btn fill'; sb.textContent = '📥 Import Backup File';
   const fi = document.createElement('input'); fi.type = 'file'; fi.accept = '.json,application/json'; fi.style.display = 'none';
   seedCard.appendChild(sb); seedCard.appendChild(fi);
   if (entry) entry.insertBefore(seedCard, entry.firstChild);
@@ -2635,11 +2759,11 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
     const f = fi.files && fi.files[0]; fi.value = ''; if (!f) return;
     let d; try { d = JSON.parse(await f.text()); } catch (e) { window.__say('ফাইলটি পড়া যায়নি (ঠিক JSON ফাইল নয়)'); return; }
     if (!d || !Array.isArray(d.families) || !d.families.length) { window.__say('এই ফাইলে পরিবারের তথ্য নেই'); return; }
-    if (!(await ask(B(d.families.length) + ' টি পরিবারের তথ্য এই রেজিস্টারে আসবে। আনবেন?', '✔ আনুন', 'বাতিল'))) return;
+    if (!(await ask(B(d.families.length) + ' টি পরিবারের তথ্য এই রেজিস্টারে আসবে। আনবেন?', '✔ Import', 'Cancel'))) return;
     S = { meta: d.meta || {}, families: d.families }; if (d.gov) S.gov = d.gov;
     window.__noLog = true; save(); location.reload();
   };
-  const bkBtn = mkb('💾 ব্যাকআপ'); bar.insertBefore(bkBtn, rb);
+  const bkBtn = mkb('💾 Backup'); bar.insertBefore(bkBtn, rb);
   bkBtn.onclick = () => {
     try {
       const d = JSON.parse(ls.get(KEY) || '{}');
@@ -2654,7 +2778,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
   const vb = document.createElement('div');
   vb.id = 'visitBar'; vb.className = 'noprint';
   vb.style.cssText = 'display:none;position:sticky;top:0;z-index:9000;background:#b45309;color:#fff;padding:8px 12px;font:14px/1.4 "Hind Siliguri",sans-serif;align-items:center;gap:10px;flex-wrap:wrap';
-  vb.innerHTML = '<span id="visitTx" style="flex:1;min-width:200px"></span><button type="button" id="visitBack" style="font:inherit;padding:6px 12px;border:0;border-radius:8px;background:#fff;color:#92400e;cursor:pointer;font-weight:600">নিজের রেজিস্টারে ফিরুন</button>';
+  vb.innerHTML = '<span id="visitTx" style="flex:1;min-width:200px"></span><button type="button" id="visitBack" style="font:inherit;padding:6px 12px;border:0;border-radius:8px;background:#fff;color:#92400e;cursor:pointer;font-weight:600">Back to My Register</button>';
   document.body.insertBefore(vb, document.body.firstChild);
   const stv = document.createElement('style'); stv.textContent = '@media print{#visitBar{display:none!important}}'; document.head.appendChild(stv);
   function showVisitBar() {
@@ -2668,12 +2792,12 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
     while (busy) await sleep(150);
     await sync();
     if (ls.get(DIRTY) === '1' || pend.size) {
-      if (!(await ask(msg, 'তবুও যান', 'বাতিল'))) { schedule(); return false; }
+      if (!(await ask(msg, 'Continue Anyway', 'Cancel'))) { schedule(); return false; }
     }
     return true;
   }
   async function enterVisit(tuid, name) {
-    if (!(await ask(name + ' এর রেজিস্টার সম্পাদনা করবেন?\n\nআপনি যা বদলাবেন সব লগে আপনার নামে লেখা থাকবে (কে, কখন, কী বদলাল)। ভুল করে বা ইচ্ছা করে বদলালে সবাই লগে দেখতে পাবে।', '✔ হ্যাঁ, খুলুন', 'বাতিল'))) return;
+    if (!(await ask(name + ' এর রেজিস্টার সম্পাদনা করবেন?\n\nআপনি যা বদলাবেন সব লগে আপনার নামে লেখা থাকবে (কে, কখন, কী বদলাল)। ভুল করে বা ইচ্ছা করে বদলালে সবাই লগে দেখতে পাবে।', '✔ Open', 'Cancel'))) return;
     if (!(await flushOrConfirm('এখনকার সব পরিবর্তন ক্লাউডে পাঠানো যায়নি (ইন্টারনেট ঠিক আছে?)। এখন গেলে সেগুলো হারাতে পারেন।'))) return;
     try {
       const s = await getDoc(doc(db, 'registers', tuid));
@@ -2709,14 +2833,14 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
     if (r.kind === 'delete') {
       let f; try { f = JSON.parse(r.before); } catch (e) { await window.__say('পুরো তথ্য লগে সংরক্ষিত নেই, ফিরিয়ে আনা যাচ্ছে না।'); return; }
       if (S.families.some(x => x._fid === f._fid)) { await window.__say('এই পরিবারটি আগেই ফিরিয়ে আনা হয়েছে।'); return; }
-      if (!(await ask('মুছে ফেলা পরিবারটি ফিরিয়ে আনবেন?\n\nহোল্ডিং ' + B(r.hold || '—') + (r.names ? '\nসদস্য: ' + r.names : '') + '\n(আপনার নামে লগে লেখা থাকবে)', '↩ ফিরিয়ে আনুন', 'বাতিল'))) return;
+      if (!(await ask('মুছে ফেলা পরিবারটি ফিরিয়ে আনবেন?\n\nহোল্ডিং ' + B(r.hold || '—') + (r.names ? '\nসদস্য: ' + r.names : '') + '\n(আপনার নামে লগে লেখা থাকবে)', '↩ Restore', 'Cancel'))) return;
       const at = Math.max(0, Math.min(S.families.length, (r.famNo || S.families.length + 1) - 1));
       S.families.splice(at, 0, f); await done('পরিবারটি ফিরিয়ে আনা হয়েছে'); return;
     }
     if (r.kind === 'add') {
       const i = S.families.findIndex(x => x._fid === r.fid);
       if (i < 0) { await window.__say('পরিবারটি এখন আর এই রেজিস্টারে নেই।'); return; }
-      if (!(await ask('এই যোগ করা পরিবারটি মুছে দেবেন?\n\nহোল্ডিং ' + B(S.families[i].hold || '—') + (r.names ? '\nসদস্য: ' + r.names : '') + '\n(মুছলেও লগে পুরো তথ্য থাকবে, আবার ফেরানো যাবে)', 'মুছুন', 'বাতিল'))) return;
+      if (!(await ask('এই যোগ করা পরিবারটি মুছে দেবেন?\n\nহোল্ডিং ' + B(S.families[i].hold || '—') + (r.names ? '\nসদস্য: ' + r.names : '') + '\n(মুছলেও লগে পুরো তথ্য থাকবে, আবার ফেরানো যাবে)', 'Delete', 'Cancel'))) return;
       S.families.splice(i, 1); if (!S.families.length) S.families.push({ hold: '', members: [newM('প্রধান')] }); await done('যোগ করা পরিবারটি সরানো হয়েছে'); return;
     }
     if (r.kind === 'meta' || r.kind === 'edit') {
@@ -2740,22 +2864,52 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
       });
       if (!plan.length) { await window.__say('এই পরিবর্তনটি স্বয়ংক্রিয়ভাবে ফেরানো যায় না।' + (skip.length ? '\n(' + skip.join('، ') + ')' : '')); return; }
       const lines = plan.map(p => '• ' + p.label + ': এখন "' + p.cur + '" → ফিরবে "' + p.to + '"' + (p.cur !== p.was ? '  (লগের পরে এটা আবার বদলানো হয়েছে)' : '')).join('\n');
-      if (!(await ask('এই পরিবর্তনগুলো আগের অবস্থায় ফেরাবেন?\n\n' + lines + (skip.length ? '\n\nফেরানো যাবে না: ' + skip.join('، ') : '') + '\n\n(আপনার নামে লগে লেখা থাকবে)', '↩ ফিরিয়ে আনুন', 'বাতিল'))) return;
+      if (!(await ask('এই পরিবর্তনগুলো আগের অবস্থায় ফেরাবেন?\n\n' + lines + (skip.length ? '\n\nফেরানো যাবে না: ' + skip.join('، ') : '') + '\n\n(আপনার নামে লগে লেখা থাকবে)', '↩ Restore', 'Cancel'))) return;
       plan.forEach(p => p.set(p.to)); await done('আগের অবস্থায় ফেরানো হয়েছে'); return;
     }
     await window.__say('এই ধরনের পরিবর্তন স্বয়ংক্রিয়ভাবে ফেরানো যায় না।');
   }
 
-  const logBtn = mkb('📜 লগ'); bar.insertBefore(logBtn, rb);
+  const logBtn = mkb('📜 Log'); bar.insertBefore(logBtn, rb);
+  /* ---------- নিজের পাসওয়ার্ড পরিবর্তন ---------- */
+  const pwBtn = mkb('🔑 Change Password'); bar.insertBefore(pwBtn, rb);
+  pwBtn.onclick = () => {
+    const u = auth.currentUser; if (!u) return;
+    const o = document.createElement('div'); o.id = 'ask2';
+    const inp = (id, label, ac) => '<label style="display:block;margin-top:8px">' + label + '<input type="password" id="' + id + '" autocomplete="' + ac + '" style="border-color:#94a3b8"></label>';
+    o.innerHTML = '<div class="a2"><b>Change Password</b>' + inp('pwOld', 'বর্তমান পাসওয়ার্ড', 'current-password') + inp('pwNew', 'নতুন পাসওয়ার্ড (অন্তত ৬ অক্ষর)', 'new-password') + inp('pwAgain', 'নতুন পাসওয়ার্ড আবার লিখুন', 'new-password')
+      + '<label style="display:block;margin-top:8px"><input type="checkbox" id="pwShow" style="width:auto"> Show Password</label><p id="pwMsg" style="color:#b91c1c;margin:8px 0 0"></p><div class="a2r"><button type="button" class="btn" id="pwNo">Cancel</button><button type="button" class="btn fill" id="pwYes">Save</button></div></div>';
+    document.body.appendChild(o);
+    const q = s => o.querySelector(s), say = t => { q('#pwMsg').textContent = t; };
+    q('#pwShow').onchange = e => ['#pwOld', '#pwNew', '#pwAgain'].forEach(s => { q(s).type = e.target.checked ? 'text' : 'password'; });
+    q('#pwNo').onclick = () => o.remove();
+    q('#pwYes').onclick = async () => {
+      const a = q('#pwOld').value, b = q('#pwNew').value, c = q('#pwAgain').value;
+      if (!a || !b || !c) return say('তিনটি ঘরই পূরণ করুন');
+      if (b.length < 6) return say('নতুন পাসওয়ার্ড অন্তত ৬ অক্ষরের দিন');
+      if (b !== c) return say('নতুন পাসওয়ার্ড দুই ঘরে মেলেনি');
+      if (a === b) return say('নতুন পাসওয়ার্ড আগেরটার থেকে আলাদা দিন');
+      q('#pwYes').disabled = true; say('পরিবর্তন হচ্ছে…');
+      try {
+        await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, a));
+        await updatePassword(u, b);
+        o.remove(); await window.__say('✅ পাসওয়ার্ড পরিবর্তন হয়েছে। পরেরবার নতুন পাসওয়ার্ড দিয়ে লগইন করবেন।');
+      } catch (e) {
+        q('#pwYes').disabled = false;
+        const k = e && e.code;
+        say(k === 'auth/invalid-credential' || k === 'auth/wrong-password' ? 'বর্তমান পাসওয়ার্ড ঠিক নয়' : errText(e));
+      }
+    };
+  };
   const KIND = { edit: 'তথ্য বদলেছেন', add: 'নতুন পরিবার যোগ করেছেন', delete: 'পরিবার মুছে ফেলেছেন', meta: 'সাধারণ তথ্য বদলেছেন', gov: 'সরকারি ছকে বদলেছেন', reorder: 'পরিবারের ক্রম বদলেছেন', bulkadd: 'একসাথে অনেক পরিবার যোগ করেছেন', bulkdel: 'একসাথে অনেক পরিবার মুছেছেন' };
   const when = d => { const t = typeof d.at === 'number' ? d.at : (d.at && d.at.toMillis ? d.at.toMillis() : d.ts); return t ? new Date(t).toLocaleString('bn-BD') : ''; };
   async function openLog() {
     let LIM = 200, ROWS = [], LAST = [];
     const ov = document.createElement('div');
     ov.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:100040;background:#f8fafc;overflow:auto;font:15px/1.5 "Hind Siliguri",sans-serif;color:#111';
-    ov.innerHTML = '<div style="position:sticky;top:0;background:#1e3a8a;color:#fff;padding:10px 12px;display:flex;gap:8px;align-items:center;z-index:2"><b style="flex:1;font-size:17px">📜 পরিবর্তনের লগ</b><button id="lgX" style="font:inherit;padding:6px 12px;border:0;border-radius:8px;cursor:pointer">✕ বন্ধ</button></div>'
+    ov.innerHTML = '<div style="position:sticky;top:0;background:#1e3a8a;color:#fff;padding:10px 12px;display:flex;gap:8px;align-items:center;z-index:2"><b style="flex:1;font-size:17px">📜 পরিবর্তনের লগ</b><button id="lgX" style="font:inherit;padding:6px 12px;border:0;border-radius:8px;cursor:pointer">✕ Close</button></div>'
       + '<div style="padding:10px 12px"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><select id="lgReg" style="flex:1;min-width:140px;font:inherit;padding:7px;border-radius:8px"></select><select id="lgBy" style="flex:1;min-width:140px;font:inherit;padding:7px;border-radius:8px"></select></div>'
-      + '<label style="display:block;margin-bottom:8px"><input type="checkbox" id="lgOther"> শুধু অন্যের রেজিস্টারে করা পরিবর্তন</label><div id="lgList">লোড হচ্ছে…</div><button id="lgMore" style="display:none;margin:10px 0;font:inherit;padding:9px 16px;border-radius:9px;border:1.5px solid #1e3a8a;background:#fff;color:#1e3a8a;cursor:pointer">আরও পুরনোগুলো দেখুন</button></div>';
+      + '<label style="display:block;margin-bottom:8px"><input type="checkbox" id="lgOther"> শুধু অন্যের রেজিস্টারে করা পরিবর্তন</label><div id="lgList">লোড হচ্ছে…</div><button id="lgMore" style="display:none;margin:10px 0;font:inherit;padding:9px 16px;border-radius:9px;border:1.5px solid #1e3a8a;background:#fff;color:#1e3a8a;cursor:pointer">Load More</button></div>';
     document.body.appendChild(ov);
     const q = s => ov.querySelector(s);
     q('#lgX').onclick = () => ov.remove();
@@ -2780,7 +2934,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
           + '<div>' + esc(KIND[r.kind] || r.kind) + (r.hold ? ' — হোল্ডিং ' + esc(bn(r.hold)) : '') + (r.count ? ' (' + esc(bn(r.count)) + ' টি)' : '') + '</div>';
         if (r.names) h += '<div style="font-size:14px;color:#444">সদস্য: ' + esc(r.names) + '</div>';
         (r.changes || []).forEach(c => { h += '<div style="font-size:14px">• ' + esc(c.f) + ': ' + (c.o !== '' ? '<span style="background:#fee2e2;padding:0 4px;border-radius:4px">' + esc(c.o) + '</span> → ' : '') + (c.n !== '' ? '<span style="background:#dcfce7;padding:0 4px;border-radius:4px">' + esc(c.n) + '</span>' : '<i>(খালি)</i>') + '</div>'; });
-        if (['edit', 'delete', 'add', 'meta'].includes(r.kind)) h += '<button type="button" class="rv" data-i="' + ri + '" style="margin-top:6px;font:inherit;font-size:14px;padding:5px 12px;border-radius:8px;border:1.5px solid #15803d;background:#fff;color:#15803d;cursor:pointer">↩ ফিরিয়ে আনুন</button>';
+        if (['edit', 'delete', 'add', 'meta'].includes(r.kind)) h += '<button type="button" class="rv" data-i="' + ri + '" style="margin-top:6px;font:inherit;font-size:14px;padding:5px 12px;border-radius:8px;border:1.5px solid #15803d;background:#fff;color:#15803d;cursor:pointer">↩ Restore</button>';
         return h + '</div>';
       }).join('');
     };
@@ -2805,7 +2959,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
   async function openAdmin() {
     const ov = document.createElement('div');
     ov.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:100040;background:#f8fafc;overflow:auto;font:15px/1.5 "Hind Siliguri",sans-serif;color:#111';
-    ov.innerHTML = '<div style="position:sticky;top:0;background:#1e3a8a;color:#fff;padding:10px 12px;display:flex;gap:8px;align-items:center;z-index:2"><b style="flex:1;font-size:17px">🛡️ শিক্ষক অনুমোদন</b><button id="adX" style="font:inherit;padding:6px 12px;border:0;border-radius:8px;cursor:pointer">✕ বন্ধ</button></div><div id="adBody" style="padding:10px 12px">লোড হচ্ছে…</div>';
+    ov.innerHTML = '<div style="position:sticky;top:0;background:#1e3a8a;color:#fff;padding:10px 12px;display:flex;gap:8px;align-items:center;z-index:2"><b style="flex:1;font-size:17px">🛡️ শিক্ষক অনুমোদন</b><button id="adX" style="font:inherit;padding:6px 12px;border:0;border-radius:8px;cursor:pointer">✕ Close</button></div><div id="adBody" style="padding:10px 12px">লোড হচ্ছে…</div>';
     document.body.appendChild(ov);
     ov.querySelector('#adX').onclick = () => ov.remove();
     const body = ov.querySelector('#adBody');
@@ -2838,10 +2992,10 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
           await setDoc(doc(db, 'approved', id), { email: t.dataset.e, name: t.dataset.n, by: uid, at: Date.now(), trusted: t.dataset.t === '1' });
           try { await deleteDoc(doc(db, 'pending', id)); } catch (x) {}
         } else if (t.classList.contains('no')) {
-          if (!(await ask('এই অনুরোধ বাদ দেবেন?', 'বাদ দিন', 'না'))) return;
+          if (!(await ask('এই অনুরোধ বাদ দেবেন?', 'Remove', 'No'))) return;
           await deleteDoc(doc(db, 'pending', id));
         } else if (t.classList.contains('rv')) {
-          if (!(await ask('এই শিক্ষকের অনুমোদন বাতিল করবেন? তিনি আর রেজিস্টার দেখতে বা লিখতে পারবেন না (তাঁর তথ্য মুছবে না)।', '🚫 বাতিল করুন', 'না'))) return;
+          if (!(await ask('এই শিক্ষকের অনুমোদন বাতিল করবেন? তিনি আর রেজিস্টার দেখতে বা লিখতে পারবেন না (তাঁর তথ্য মুছবে না)।', '🚫 Revoke', 'No'))) return;
           await deleteDoc(doc(db, 'approved', id));
         }
         load();
@@ -2862,7 +3016,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
     + '#ana.allmode #gov [data-gk],#ana.allmode #gov [data-ck],#ana.allmode #gov select{pointer-events:none}';
   document.head.appendChild(st2);
   const box = document.createElement('div'); box.id = 'allBox'; box.className = 'noprint';
-  box.innerHTML = '<div class="sw"><button type="button" data-v="own" class="on">📋 আমার রেজিস্টার</button><button type="button" data-v="all">👥 সবার সম্মিলিত</button></div>'
+  box.innerHTML = '<div class="sw"><button type="button" data-v="own" class="on">📋 My Register</button><button type="button" data-v="all">👥 All Combined</button></div>'
     + '<div class="ban" id="allBan">সব শিক্ষকের রেজিস্টার মিলিয়ে হিসাব — শুধু দেখার জন্য, এখানে কিছু বদলানো যায় না।</div>'
     + '<div id="regList">লোড হচ্ছে…</div>';
   if (ana) ana.insertBefore(box, ana.firstChild);
@@ -2892,7 +3046,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
     try {
       $g('regList').insertAdjacentHTML('afterbegin', '<div id="allLoad">সবার তথ্য আনা হচ্ছে…</div>');
       const snap = await getDocs(collectionGroup(db, 'families'));
-      const fams = []; snap.forEach(d => { const x = d.data(); delete x.order; fams.push(x); });
+      const fams = []; snap.forEach(d => { const x = d.data(); delete x.order; x._rid = (d.ref && d.ref.parent && d.ref.parent.parent) ? d.ref.parent.parent.id : ''; fams.push(x); }); if (window.__regYearApi) await window.__regYearApi.adjFams(fams);
       const l = document.getElementById('allLoad'); if (l) l.remove();
       enterCombined(fams);
     } catch (er) { const l = document.getElementById('allLoad'); if (l) l.remove(); window.__say('সম্মিলিত তথ্য আনা যায়নি: ' + errText(er)); }
@@ -2908,7 +3062,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
       rows.sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'bn'));
       regAt = Date.now();
       let tf = 0, tm = 0;
-      const tr = rows.map(r => { tf += r.filled || 0; tm += r.members || 0; const mine = r.id === ruid && !visiting || r.id === uid && !visiting; return '<tr' + (r.id === ruid ? ' class="me"' : '') + '><td>' + esc(r.name || r.email || '—') + '</td><td>' + B(r.filled || 0) + '</td><td>' + B(r.members || 0) + '</td><td>' + (r.id === ruid ? '<i>চলছে</i>' : '<button type="button" class="vis" data-u="' + esc(r.id) + '" data-n="' + esc(r.name || r.email || '') + '" style="font:inherit;font-size:13px;padding:3px 8px;border-radius:7px;border:1px solid #1d4ed8;background:#fff;color:#1d4ed8;cursor:pointer">✏️ খুলুন</button>') + '</td></tr>'; }).join('');
+      const tr = rows.map(r => { tf += r.filled || 0; tm += r.members || 0; const mine = r.id === ruid && !visiting || r.id === uid && !visiting; return '<tr' + (r.id === ruid ? ' class="me"' : '') + '><td>' + esc(r.name || r.email || '—') + '</td><td>' + B(r.filled || 0) + '</td><td>' + B(r.members || 0) + '</td><td>' + (r.id === ruid ? '<i>চলছে</i>' : '<button type="button" class="vis" data-u="' + esc(r.id) + '" data-n="' + esc(r.name || r.email || '') + '" style="font:inherit;font-size:13px;padding:3px 8px;border-radius:7px;border:1px solid #1d4ed8;background:#fff;color:#1d4ed8;cursor:pointer">✏️ Open</button>') + '</td></tr>'; }).join('');
       $g('regList').innerHTML = '<table><tr><th>শিক্ষক</th><th>পরিবার</th><th>সদস্য</th><th></th></tr>' + tr + '<tr><th>মোট</th><th>' + B(tf) + '</th><th>' + B(tm) + '</th><th></th></tr></table>';
     } catch (e) { $g('regList').textContent = 'তালিকা আনা যায়নি: ' + errText(e); }
   };
@@ -2916,7 +3070,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
   if (t3) t3.addEventListener('click', () => window.__loadRegs(true));
 
   /* ================= সার্বিক রেজিস্টার (সব শিক্ষক, ক্রম অনুযায়ী একটানা নম্বর) =================
-     "রেজিস্টার / প্রিন্ট" ট্যাবের উপরের সুইচ থেকে খোলে। প্রতিটি শিক্ষকের নিজের রেজিস্টারে কিছু বদলায় না;
+     "Register / Print" ট্যাবের উপরের সুইচ থেকে খোলে। প্রতিটি শিক্ষকের নিজের রেজিস্টারে কিছু বদলায় না;
      এটা হিসাব করে দেখানো একটা ভিউ। শিক্ষকের ক্রম settings/teacherOrder-এ জমা থাকে (শুধু অ্যাডমিন বদলাতে পারেন)। */
   (function () {
     var view = document.getElementById('view'); if (!view) return;
@@ -2927,7 +3081,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
     function say(m) { if (window.__say) window.__say(m); }
 
     view.insertAdjacentHTML('afterbegin',
-      '<div id="vwSw" class="noprint"><button type="button" data-v="own" class="on">📋 আমার রেজিস্টার</button><button type="button" data-v="all">👥 সার্বিক রেজিস্টার</button></div>' +
+      '<div id="vwSw" class="noprint"><button type="button" data-v="own" class="on">📋 My Register</button><button type="button" data-v="all">👥 Combined Register</button></div>' +
       '<div id="vwBan" class="noprint" style="display:none"></div><div id="vwOrd" class="noprint" style="display:none"></div>');
     var ban = document.getElementById('vwBan'), ordBox = document.getElementById('vwOrd');
 
@@ -2951,6 +3105,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
         sc = t.sTo;
         t.fams.forEach(function (f) {
           var c = JSON.parse(JSON.stringify(f.d)); delete c.order;
+          if (t.delta && window.__regYearApi) window.__regYearApi.adjAges([c], t.delta);
           if (f.h != null) c.hold = String(f.h + hOff);
           c.start = String(f.s + sOff);
           all.push(c);
@@ -2965,8 +3120,8 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
         getDocs(collectionGroup(db, 'families')),
         getDoc(doc(db, 'settings', 'teacherOrder')).catch(function () { return null; })
       ]).then(function (r) {
-        var names = {}, by = {}, keys = {};
-        r[0].forEach(function (d) { var x = d.data() || {}; names[d.id] = x.name || x.email || '—'; keys[d.id] = 1; });
+        var names = {}, by = {}, keys = {}, metas = {};
+        r[0].forEach(function (d) { var x = d.data() || {}; names[d.id] = x.name || x.email || '—'; keys[d.id] = 1; try { metas[d.id] = JSON.parse(x.stateJson || '{}').meta || {}; } catch (e) { metas[d.id] = {}; } });
         r[1].forEach(function (d) { var p = d.ref && d.ref.parent && d.ref.parent.parent; if (!p) return; (by[p.id] = by[p.id] || []).push(d.data()); keys[p.id] = 1; });
         var teachers = Object.keys(keys).map(function (id) {
           var fams = (by[id] || []).slice().sort(function (a, b) { return (+a.order || 0) - (+b.order || 0); });
@@ -2976,7 +3131,9 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
             var hs = E(d.hold).trim(), hv = /^\d+$/.test(hs) ? parseInt(hs, 10) : null; if (hv != null && hv > mh) mh = hv;
             return { d: d, h: hv, s: st };
           });
-          return { id: id, name: names[id] || '—', fams: list, holdMax: mh || list.length, serMax: n - 1 };
+          var YA = window.__regYearApi, delta = 0;
+          if (YA && YA.get().year) delta = YA.get().year - YA.effCur(metas[id], YA.hasAges(fams));
+          return { id: id, name: names[id] || '—', fams: list, holdMax: mh || list.length, serMax: n - 1, delta: delta };
         });
         var o = (r[2] && r[2].exists && r[2].exists()) ? (r[2].data() || {}) : {};
         CD = { teachers: teachers, order: o.order || [], hold: o.hold || {}, msg: '' };
@@ -3068,6 +3225,115 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
     show = function (v) { var was = COMBK === 'reg'; var r = _sw.apply(this, arguments); if (was && !COMB) { COMBK = null; resetUi(); } return r; };
   })();
 
+  /* ================= রেজিস্টারের সাল: সাল বাড়লে সবার বয়স নিজে থেকে বাড়ে =================
+     সাল ঠিক করেন অ্যাডমিন (প্রোফাইল → ডেভেলপার পরিচিতি → ⚙️); তথ্য থাকে settings/register-এ।
+     প্রতিটি রেজিস্টারে meta._ay = "বয়সগুলো যে সালের হিসাবে লেখা"। সাল এগোলে মালিকের অ্যাপ খুললে বয়স সেই অনুযায়ী বাড়ে। */
+  (function () {
+    var KEYC = 'reg-year-cache-v1', YR = { year: 0, base: 0, ep: 0 };
+    try { var c0 = JSON.parse(localStorage.getItem(KEYC) || 'null'); if (c0 && c0.year) YR = c0; } catch (e) {}
+    function E(x) { x = (x == null ? '' : String(x)); return typeof en === 'function' ? en(x) : x; }
+    function N(x) { return typeof bn === 'function' ? bn(x) : String(x); }
+    function parseAge(x) { var s = E(x).trim(); return /^\d{1,3}$/.test(s) ? parseInt(s, 10) : null; }
+    function like(orig, v) { return /[০-৯]/.test(String(orig)) ? N(v) : String(v); }
+    function hasAges(fams) { return (fams || []).some(function (f) { return (f.members || []).some(function (m) { return parseAge(m.age) != null; }); }); }
+    function adjAges(fams, d) {
+      var n = 0;
+      (fams || []).forEach(function (f) { (f.members || []).forEach(function (m) {
+        var a = parseAge(m.age); if (a == null) return;
+        var v = Math.max(0, a + d); if (v !== a) { m.age = like(m.age, v); n++; }
+      }); });
+      return n;
+    }
+    /* রেজিস্টারটির বয়স এখন কোন সালের হিসাবে আছে */
+    function effCur(meta, ha) {
+      meta = meta || {};
+      if ((YR.ep || 0) > (parseInt(meta._ae, 10) || 0)) return YR.base || YR.year;
+      var m = parseInt(meta._ay, 10);
+      if (!isNaN(m)) return m;
+      return ha ? (YR.base || YR.year) : YR.year;
+    }
+    Object.defineProperty(window, '__regYear', { get: function () { return YR.year || 0; }, configurable: true });
+
+    /* ---- দৃশ্যমান সাল ---- */
+    var chips = [];
+    ['view', 'entry'].forEach(function (id) {
+      var host = document.getElementById(id); if (!host) return;
+      var d = document.createElement('div'); d.className = 'yr-chip noprint'; host.insertBefore(d, host.firstChild); chips.push(d);
+    });
+    function chipHTML() {
+      var adm = !!isAdmin;
+      if (!YR.year) return '<span>📅 রেজিস্টারের সাল: <b>এখনো ঠিক করা হয়নি</b></span><small>' + (adm ? 'প্রোফাইল → ডেভেলপার পরিচিতি → ⚙️ থেকে সাল ঠিক করুন।' : 'অ্যাডমিন সাল ঠিক করবেন।') + '</small>';
+      return '<span>📅 রেজিস্টারের সাল: <b>' + N(YR.year) + '</b></span><small>সকলের বয়স এই সালের হিসাবে। ' + (adm ? 'বদলাতে: প্রোফাইল → ডেভেলপার পরিচিতি → ⚙️' : 'সাল ঠিক করেন অ্যাডমিন।') + '</small>';
+    }
+    function updateChips() {
+      var h = chipHTML(); chips.forEach(function (c) { c.innerHTML = h; });
+      var yi = document.querySelector('[data-meta="year"]');
+      if (yi && YR.year) { yi.readOnly = true; yi.title = 'সাল ঠিক করেন অ্যাডমিন'; yi.value = N(YR.year); }
+    }
+    var tEl = null;
+    function toast(m) {
+      if (!tEl) { tEl = document.createElement('div'); tEl.className = 'yr-toast'; document.body.appendChild(tEl); }
+      tEl.textContent = m; tEl.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(function () { tEl.classList.remove('on'); }, 5200);
+    }
+
+    /* ---- নিজের রেজিস্টারের বয়স সালের সাথে মেলানো ---- */
+    function syncOwn() {
+      if (!YR.year || !uid || !ruid || visiting || COMB) return;
+      var ha = hasAges(S.families), cur = effCur(S.meta, ha), d = YR.year - cur, ch = false, n = 0;
+      if (d !== 0 && ha) { n = adjAges(S.families, d); ch = n > 0; }
+      var ys = String(YR.year), ye = YR.ep || 0, yb = N(YR.year);
+      if (S.meta._ay !== ys || S.meta._ae !== ye || S.meta.year !== yb) { S.meta._ay = ys; S.meta._ae = ye; S.meta.year = yb; ch = true; }
+      if (ch) {
+        save(); try { bindMeta(); } catch (e) {} render();
+        if (document.getElementById('view').style.display === 'block') sheet();
+        if (n) toast('📅 সাল ' + N(YR.year) + ' — ' + N(n) + ' জনের বয়স ' + N(Math.abs(d)) + ' বছর ' + (d > 0 ? 'বাড়ানো' : 'কমানো') + ' হয়েছে।');
+      }
+    }
+    function fetchYear() {
+      return getDoc(doc(db, 'settings', 'register')).then(function (s) {
+        if (s.exists()) {
+          var d = s.data() || {};
+          if (d.year) { YR = { year: +d.year, base: +d.base || +d.year, ep: +d.ep || 0 }; try { localStorage.setItem(KEYC, JSON.stringify(YR)); } catch (e) {} }
+        }
+      }).catch(function () {});
+    }
+    function tick() { fetchYear().then(function () { updateChips(); syncOwn(); }); }
+    var done = '';
+    setInterval(function () { if (uid && ruid && done !== ruid) { done = ruid; tick(); } updateChips(); }, 1500);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && uid && ruid) tick(); });
+    updateChips();
+
+    /* সন-এর ঘরে চাপলে সম্পাদনা নয় */
+    var sh = document.getElementById('sheet');
+    if (sh) sh.addEventListener('click', function (e) {
+      var u = e.target.closest && e.target.closest('u[data-mk="year"]');
+      if (u && YR.year) { e.stopPropagation(); e.stopImmediatePropagation(); e.preventDefault(); toast('সাল ঠিক করেন অ্যাডমিন (প্রোফাইল → ডেভেলপার পরিচিতি → ⚙️)।'); }
+    }, true);
+
+    window.__regYearApi = {
+      get: function () { return YR; }, parseAge: parseAge, adjAges: adjAges, hasAges: hasAges, effCur: effCur,
+      set: function (y, mode) {
+        var nd = { year: y, base: YR.year ? YR.base : y, ep: YR.ep || 0, at: Date.now() };
+        if (!YR.year || mode === 'label') { nd.base = y; if (YR.year) nd.ep = (YR.ep || 0) + 1; }
+        return setDoc(doc(db, 'settings', 'register'), nd).then(function () {
+          YR = { year: nd.year, base: nd.base, ep: nd.ep };
+          try { localStorage.setItem(KEYC, JSON.stringify(YR)); } catch (e) {}
+          updateChips(); syncOwn();
+        });
+      },
+      adjFams: function (fams) {
+        var clean = function () { fams.forEach(function (f) { delete f._rid; }); };
+        if (!YR.year) { clean(); return Promise.resolve(); }
+        return getDocs(collection(db, 'registers')).then(function (snap) {
+          var meta = {}; snap.forEach(function (d) { var x = d.data() || {}, m = {}; try { m = JSON.parse(x.stateJson || '{}').meta || {}; } catch (e) {} meta[d.id] = m; });
+          var by = {}; fams.forEach(function (f) { (by[f._rid] = by[f._rid] || []).push(f); });
+          Object.keys(by).forEach(function (rid) { var arr = by[rid], d = YR.year - effCur(meta[rid], hasAges(arr)); if (d) adjAges(arr, d); });
+          clean();
+        }).catch(clean);
+      }
+    };
+  })();
+
   /* ================= ডেভেলপার পেজ =================
      খোলা: প্রোফাইল-মেনু → "ডেভেলপার" | সম্পাদনা: উপরের ⚙️ (শুধু অ্যাডমিন)
      তথ্য থাকে Firestore-এর settings/developer ডকুমেন্টে; ছবি ছোট করে (৩২০px) ওখানেই জমা হয়। */
@@ -3120,14 +3386,40 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
       page.querySelector('#dvBody').innerHTML =
         '<div class="dv-form">' +
         '<div class="dv-sec"><h3>ছবি</h3><div class="dv-ph">' + avatar(tmpPhoto, 'dv-av sm') +
-        '<div><input type="file" id="dvFile" accept="image/*" hidden><button type="button" class="btn" id="dvPick">🖼️ ছবি বাছুন</button> ' + (tmpPhoto ? '<button type="button" class="btn" id="dvNoPhoto">সরান</button>' : '') + '<div class="dv-hint" id="dvPS">ছবি নিজে থেকে ছোট করে নেওয়া হবে</div></div></div></div>' +
+        '<div><input type="file" id="dvFile" accept="image/*" hidden><button type="button" class="btn" id="dvPick">🖼️ Choose Photo</button> ' + (tmpPhoto ? '<button type="button" class="btn" id="dvNoPhoto">Remove</button>' : '') + '<div class="dv-hint" id="dvPS">ছবি নিজে থেকে ছোট করে নেওয়া হবে</div></div></div></div>' +
         '<div class="dv-sec"><h3>যোগাযোগ</h3><input type="text" id="dvPhone" inputmode="tel" value="' + esc(info.phone) + '" placeholder="ফোন নম্বর (যেমন 01700000000)"><input type="email" id="dvEmail" value="' + esc(info.email) + '" placeholder="ইমেইল"></div>' +
-        '<div class="dv-sec"><h3>তথ্য</h3><div class="dv-hint" style="margin:-4px 0 8px">প্রথমটি নাম, দ্বিতীয়টি পদবি হিসেবে দেখায়</div><div id="dvFields">' + fieldRows() + '</div><button type="button" class="btn" id="dvAdd">+ নতুন লাইন</button></div>' +
-        '<div class="dv-acts"><button type="button" class="btn fill" id="dvSave">✅ সেভ করুন</button><button type="button" class="btn" id="dvCancel">বাতিল</button></div></div>';
+        '<div class="dv-sec"><h3>তথ্য</h3><div class="dv-hint" style="margin:-4px 0 8px">প্রথমটি নাম, দ্বিতীয়টি পদবি হিসেবে দেখায়</div><div id="dvFields">' + fieldRows() + '</div><button type="button" class="btn" id="dvAdd">+ Add Line</button></div>' +
+        yearSec() +
+        '<div class="dv-acts"><button type="button" class="btn fill" id="dvSave">✅ Save</button><button type="button" class="btn" id="dvCancel">Cancel</button></div></div>';
+    }
+    function yearSec() {
+      var Y = window.__regYearApi; if (!Y) return '';
+      var y = Y.get().year, bnn = function (x) { return typeof bn === 'function' ? bn(x) : x; };
+      return '<div class="dv-sec"><h3>📅 রেজিস্টারের সাল</h3><div class="dv-hint" style="margin:-4px 0 8px">সব শিক্ষকের রেজিস্টারে এই সালই দেখায়। সাল এগোলে সকলের বয়স সেই অনুযায়ী বাড়ে। এই অংশের বাটন আলাদাভাবে সঙ্গে সঙ্গে কাজ করে।</div>' +
+        '<div style="margin-bottom:8px">এখনকার সাল: <b>' + (y ? bnn(y) : 'ঠিক করা হয়নি') + '</b></div>' +
+        '<input type="text" id="dvYear" inputmode="numeric" maxlength="4" placeholder="নতুন সাল, যেমন ' + bnn(y ? y + 1 : new Date().getFullYear()) + '">' +
+        (y ? '<div class="dv-yrb"><button type="button" class="btn fill" id="dvYrShift">📈 Change Year + Update Ages</button><button type="button" class="btn" id="dvYrLabel">🏷️ Set Year Only (Keep Ages)</button></div>' : '<div class="dv-yrb"><button type="button" class="btn fill" id="dvYrFirst">✅ Set Year</button></div>') +
+        '<div class="dv-hint" id="dvYrMsg">' + (y ? '"শুধু সাল ঠিক করুন" ব্যবহার করুন সাল ভুল বসালে বা স্ক্যান করা তথ্যের ভুল ঠিক করার সময়।' : 'প্রথমবার সাল ঠিক করলে এখনকার সব বয়স ওই সালের হিসাবে ধরা হবে।') + '</div></div>';
+    }
+    function yearAct(mode) {
+      var Y = window.__regYearApi, msg = page.querySelector('#dvYrMsg');
+      var v = parseInt(((typeof en === 'function') ? en(page.querySelector('#dvYear').value) : page.querySelector('#dvYear').value).replace(/\D/g, ''), 10);
+      if (!(v >= 2000 && v <= 2100)) { msg.textContent = '⚠ সাল ৪ অঙ্কে লিখুন (যেমন ২০২৭)'; return; }
+      var cur = Y.get().year, bnn = bn, text;
+      if (!isAdmin) { msg.textContent = '⚠ শুধু অ্যাডমিন সাল বদলাতে পারেন'; return; }
+      if (!cur) text = 'রেজিস্টারের সাল ' + bnn(v) + ' ঠিক করবেন?\n\nএখন সবার যে বয়স লেখা আছে তা ' + bnn(v) + ' সালের হিসাবে ধরা হবে। পরে সাল বাড়ালে সবার বয়স ঠিক ততটুকু বাড়বে।';
+      else if (mode === 'label') text = 'শুধু সাল ' + bnn(v) + ' করবেন?\n\nকারও বয়স বদলাবে না। (ভুল সংশোধন বা পুরনো খাতার তথ্য মেলানোর সময় এটা ব্যবহার করুন।)';
+      else {
+        var d = v - cur; if (!d) { msg.textContent = 'সাল তো আগে থেকেই ' + bnn(v); return; }
+        text = 'সাল ' + bnn(cur) + ' থেকে ' + bnn(v) + ' করবেন?\n\nসব শিক্ষকের সব সদস্যের বয়স ' + bnn(Math.abs(d)) + ' বছর ' + (d > 0 ? 'বাড়বে' : 'কমবে') + '। (বয়স ফাঁকা বা সংখ্যা নয় এমন ঘর বদলাবে না।) প্রতিটি শিক্ষকের ফোনে অ্যাপ খুললে বদল হবে। পরে যেকোনো বয়স হাতে ঠিক করা যাবে।';
+      }
+      if (!confirm(text)) return;
+      msg.textContent = 'সেভ হচ্ছে…';
+      Y.set(v, mode).then(function () { toast('✅ সাল ঠিক হয়েছে'); keepInputs(); renderEdit(); }).catch(function (e) { msg.textContent = '⚠ সেভ হয়নি: ' + ((e && (e.code || e.message)) || 'সমস্যা'); });
     }
     function setMode(e) {
       editing = e; page.classList.toggle('editing', e);
-      page.querySelector('.dv-title').textContent = e ? 'তথ্য সম্পাদনা' : 'ডেভেলপার পরিচিতি';
+      page.querySelector('.dv-title').textContent = e ? 'তথ্য সম্পাদনা' : 'Developer Info';
       if (e) renderEdit(); else renderView();
       page.scrollTop = 0;
     }
@@ -3154,11 +3446,11 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
         info = { photo: data.photo, phone: data.phone, email: data.email, fields: fields };
         try { localStorage.setItem(CK, JSON.stringify(info)); } catch (e) {}
         setMode(false); toast('✅ সেভ হয়েছে');
-      }).catch(function (e) { b.disabled = false; b.textContent = '✅ সেভ করুন'; toast('সেভ হয়নি: ' + ((e && e.code) || (e && e.message) || 'সমস্যা')); });
+      }).catch(function (e) { b.disabled = false; b.textContent = '✅ Save'; toast('সেভ হয়নি: ' + ((e && e.code) || (e && e.message) || 'সমস্যা')); });
     }
     function build() {
-      page = document.createElement('div'); page.id = 'devPage'; page.setAttribute('role', 'dialog'); page.setAttribute('aria-label', 'ডেভেলপার পরিচিতি');
-      page.innerHTML = '<div class="dv-top"><button type="button" class="dv-back" id="dvBack">← ফিরে যান</button><b class="dv-title">ডেভেলপার পরিচিতি</b><button type="button" class="dv-gear" id="dvGear" aria-label="সম্পাদনা (শুধু অ্যাডমিন)">' + GEAR + '</button></div><div class="dv-wrap" id="dvBody"></div><div class="dv-toast" role="status"></div>';
+      page = document.createElement('div'); page.id = 'devPage'; page.setAttribute('role', 'dialog'); page.setAttribute('aria-label', 'Developer Info');
+      page.innerHTML = '<div class="dv-top"><button type="button" class="dv-back" id="dvBack">← Back</button><b class="dv-title">Developer Info</b><button type="button" class="dv-gear" id="dvGear" aria-label="সম্পাদনা (শুধু অ্যাডমিন)">' + GEAR + '</button></div><div class="dv-wrap" id="dvBody"></div><div class="dv-toast" role="status"></div>';
       document.body.appendChild(page);
       page.addEventListener('click', function (e) {
         var t = e.target.closest('button'); if (!t) return;
@@ -3171,6 +3463,9 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
         else if (t.id === 'dvNoPhoto') { tmpPhoto = ''; keepInputs(); renderEdit(); }
         else if (t.id === 'dvAdd') { keepInputs(); tmp.push({ label: '', value: '' }); renderEdit(); }
         else if (t.dataset.del != null) { keepInputs(); tmp.splice(+t.dataset.del, 1); renderEdit(); }
+        else if (t.id === 'dvYrShift') yearAct('shift');
+        else if (t.id === 'dvYrLabel') yearAct('label');
+        else if (t.id === 'dvYrFirst') yearAct('first');
         else if (t.id === 'dvSave') save();
         else if (t.id === 'dvCancel') setMode(false);
       });
@@ -3187,7 +3482,7 @@ try{document.fonts.load('16px NikoshBAN','অআ').then(()=>{$('fs').textContent
     }
     function openDev() {
       if (!page) build();
-      editing = false; page.classList.remove('editing'); page.querySelector('.dv-title').textContent = 'ডেভেলপার পরিচিতি';
+      editing = false; page.classList.remove('editing'); page.querySelector('.dv-title').textContent = 'Developer Info';
       renderView(); page.classList.add('on'); document.documentElement.classList.add('dv-lock'); page.scrollTop = 0;
       try { history.pushState({ dev: 1 }, ''); } catch (e) {}
       load().then(function () { if (page.classList.contains('on') && !editing) renderView(); });
