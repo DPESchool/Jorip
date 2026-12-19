@@ -1,9 +1,9 @@
-/* Service Worker — অ্যাপ ইনস্টল ও অফলাইনে খোলার জন্য
-   অ্যাপে কোনো বদল আনলে নিচের VERSION সংখ্যাটা বাড়িয়ে দিন (যেমন v2.0.1), তাহলে সবার ফোনে নতুন কপি যাবে। */
-const VERSION = 'v2.5.0';
+/* Service worker: app install and offline support.
+   Bump VERSION on every release so that clients pick up the new build. */
+const VERSION = 'v2.8.0';
 const PREFIX = 'school-app::' + self.registration.scope + '::';
 const CACHE = PREFIX + VERSION;
-/* শুধু এই দুটো জরুরি। অন্য ফাইল না থাকলেও ইনস্টল আটকাবে না। */
+/* Core files only; install does not fail if an optional file is missing. */
 const CORE = ['./', 'index.html'];
 const EXTERNAL = ['www.gstatic.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com'];
 
@@ -26,14 +26,14 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
   if (u.origin === location.origin) {
-    if (r.mode === 'navigate') {            // পেজ খোলা: আগে ইন্টারনেট, না থাকলে জমানো কপি
+    if (r.mode === 'navigate') {            // Navigation: network first, cached copy when offline
       e.respondWith(
         fetch(r).then(res => { if (res && res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put('index.html', cp)); } return res; })
                 .catch(() => caches.match('index.html').then(h => h || caches.match('./')))
       );
       return;
     }
-    e.respondWith(                           // বাকি ফাইল: জমানো কপি দেখাও, পেছনে নতুনটা আনো
+    e.respondWith(                           // Other assets: serve from cache and refresh in the background
       caches.match(r).then(hit => {
         const net = fetch(r).then(res => { if (res && res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(r, cp)); } return res; }).catch(() => hit);
         return hit || net;
@@ -41,7 +41,7 @@ self.addEventListener('fetch', e => {
     );
     return;
   }
-  if (EXTERNAL.includes(u.hostname)) {       // Firebase লাইব্রেরি, ফন্ট ইত্যাদি
+  if (EXTERNAL.includes(u.hostname)) {       // Firebase SDK, fonts, etc.
     e.respondWith(
       caches.open(CACHE).then(async c => {
         const hit = await c.match(r);
@@ -50,5 +50,5 @@ self.addEventListener('fetch', e => {
       })
     );
   }
-  /* Firebase লগইন/ডেটাবেসের অনুরোধ (googleapis.com) কখনো জমানো হয় না */
+  /* Firebase auth and database requests (googleapis.com) are never cached */
 });
